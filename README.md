@@ -41,3 +41,45 @@ Catalog: 8 categorii elegante, **68 produse**, fiecare cu **4 poze reale**, desc
 Verificat prin teste automate: login ambele conturi, produse vizibile, editare, adăugare, ștergere, CSV, filtre, coș, **variante: 68/68 produse cu 4 culori distincte, click pe culoare schimbă poza/galeria, coș pe culori, filtru după variantă, salvare variante din admin**.
 
 Deschide `index.html` în browser. Pentru client: domeniu propriu, plăți reale, curier API, autentificare pe server și baza de date pe conturile clientului.
+
+
+## Blog, cont clienți, favorite, pagini legale, footer complet
+
+- **Blog în subsol** (secțiunea `#blog`, înainte de footer): **6 articole** despre îmbrăcăminte și produsele din site — rochii elegante, sacou/blazer, asortarea culorilor, alegerea mărimii online, ținute de birou, accesorii elegante. Fiecare articol are **poză reală**, categorie, timp de citire, rezumat, text complet la „Citește articolul complet” și buton spre categoria de produse din articol. SEO: titluri/descrieri în română, date structurate JSON-LD `Blog` + `BlogPosting` pentru fiecare articol, ancore în `sitemap.xml`.
+- **Login / înregistrare clienți** (secțiunea `#cont` + buton „Contul meu” în header): înregistrare cu nume, telefon, email, adresă și parolă (minim 6 caractere, confirmare, acceptare termeni/GDPR), login, editare date, istoric comenzi pe emailul contului, ieșire din cont. Datele clientului se completează automat la checkout. Cont demo: `client@demo.ro` / `demo123`. În demo conturile se salvează local (parolă hashuită); la client se face pe server, cu baza lui de date.
+- **Favorite pentru clienți:** inimă ♡/♥ pe fiecare card (catalog + carusele + Produsele lunii), buton de favorite în pagina de detaliu, secțiunea `#favorite` cu lista produselor salvate, contor în header și ștergere toate. Favoritele se salvează **pe contul clientului** (cele de vizitator se mută în cont la login/înregistrare).
+- **Interfață îmbunătățită:** header lipit sus cu blur, navigare rapidă (Categorii, Produse, Favorite, Contul meu, Blog, Admin, Coș), buton „înapoi sus”, banner de cookie-uri cu Accept/Refuz, focus vizibil pentru accesibilitate, carduri blog cu hover, responsive mobil/tabletă/desktop.
+- **Pagini legale separate:** `termeni.html`, `confidentialitate-gdpr.html`, `cookie.html`, `retur.html`, `anpc.html`, `contact.html` — fiecare cu titlu/meta SEO, notă clară că datele firmei se completează la client și linkuri înapoi la magazin. ANPC/SAL/SOL cu linkuri oficiale.
+- **Footer complet:** brand + beneficii, categorii, contul meu, informații legale, contact demo, copyright și linkuri ANPC/SOL. Responsive: 5 coloane desktop, 2 tabletă, 1 mobil.
+
+## Admin complet — toate secțiunile
+
+În admin (contul lui Alin sau demo/demo) există acum, cu navigare rapidă sus și **panou cu statistici** (produse, stoc total, stoc scăzut/epuizat, comenzi, venit demo, clienți, cupoane active, categorii — fiecare card duce la secțiunea lui):
+
+- **➕ Adaugă / editează produs** + **lista produselor** (căutare, editare, ștergere, 4 poze, variante de culoare) și **import/export CSV**.
+- **📦 Stocuri** — stoc pe fiecare produs și culoare, modificabil direct (cifră sau −/+), căutare, filtru „doar stoc scăzut / doar epuizate”, badge În stoc / Stoc scăzut / Epuizat, buton „Completează stocurile scăzute +10”. Stocul **scade automat la fiecare comandă**.
+- **🧾 Comenzi** — lista comenzilor cu client, contact, adresă, plată, produse cu culoare/mărime, cupon folosit; **status comandă** selectabil (Nouă, Confirmată, În pregătire, Expediată, Livrată, Anulată), ștergere comandă, **export CSV comenzi**.
+- **👥 Clienți înregistrați** — toți clienții cu cont în magazin: nume, email, telefon, adresă, data înregistrării, număr comenzi, total cumpărături, favorite; căutare, ștergere client, **export CSV clienți**.
+- **🎟️ Cupoane promoții** — creare/editare/activare/dezactivare/ștergere cupoane: cod, reducere procent (%) sau sumă fixă (lei), comandă minimă, dată de expirare, limită de utilizări, contor utilizări. Clientul scrie codul în coș la checkout și reducerea se aplică automat, cu mesaje clare dacă cuponul e expirat/inactiv/sub minim. Cupoane demo: **VESTEA10** (−10%), **BUNVENIT20** (−20 lei la minim 200 lei), **PROMO15** (−15% la minim 300 lei).
+- **⚙️ Setări magazin** — prag livrare gratuită, cost livrare, prag stoc scăzut (se aplică imediat în coș și în secțiunea Stocuri).
+
+În demo datele se salvează local în browser (localStorage); la clientul real aceleași secțiuni se leagă de baza lui de date pe server.
+
+## Pictograme moderne + pagină separată de produs
+
+- **Pictograme premium SVG** (fără emoji) pentru livrare rapidă, retur gratuit, plată sigură și calitate premium: medalioane aurii cu gradient, umbre fine și hover elegant în secțiunea de beneficii; aceleași pictograme moderne, în variantă mică aurie, în footer (livrare, retur, card/ramburs, plată sigură) și pe pagina produsului.
+- **Produsul selectat se deschide în pagină separată** (`#produs/<id>?culoare=<variantă>`, link direct + buton Înapoi al browserului funcțional), nu în fereastră suprapusă. Click pe poza produsului, pe nume sau pe „Vezi produsul” deschide pagina lui.
+- Pagina produsului conține tot: breadcrumbs Acasă › Categorie › Produs, galerie mare cu 4 poze, miniaturi, săgeți și contor, preț + preț vechi + economie, cod produs, descriere scurtă și **descriere completă**, culori selectabile (schimbă galeria și stocul), mărimi selectabile, stoc pe culoare, cantitate, Adaugă în coș, Cumpără acum, favorite, beneficii livrare/retur/plată cu pictograme, detalii produs, ghid de mărimi și îngrijire, livrare/plată/retur și **produse similare**. Responsive mobil/tabletă/desktop; titlul paginii se schimbă cu numele produsului.
+
+## Checkout complet
+
+Checkout-ul din coș este complet, pe secțiuni, ca într-un magazin online real:
+
+1. **Date de contact:** prenume, nume, telefon, email.
+2. **Adresă de livrare:** țară, județ/sector (cu listă de județe), oraș/localitate, cod poștal, stradă, număr, bloc/scară/etaj/apartament, reper pentru curier.
+3. **Facturare:** persoană fizică sau **firmă/PFA cu denumire, CUI/CIF (validat), număr Registrul Comerțului și IBAN opțional**; adresă de facturare aceeași cu livrarea sau diferită (nume/denumire, județ, oraș, stradă, număr, cod poștal).
+4. **Livrare:** curier standard 24–48h (gratuit peste prag), curier express (+15 lei) sau ridicare personală (gratuit) — totalul se recalculează automat.
+5. **Plată:** ramburs la livrare, card online (demo) sau transfer bancar.
+6. **Observații comandă**, acceptare termeni/retur/GDPR și newsletter opțional.
+
+Validări: telefon românesc, cod poștal 6 cifre pentru România, CUI valid pentru firmă. Datele completate nu se pierd la schimbarea cantității/cuponului/livrării; clientul logat are datele precompletate, iar după comandă profilul de checkout se salvează pe cont. Comanda din admin arată contactul, adresa completă, metoda de livrare, facturarea cu CUI/Reg. Com./IBAN, plata și observațiile; exportul CSV de comenzi conține toate aceste câmpuri separat.

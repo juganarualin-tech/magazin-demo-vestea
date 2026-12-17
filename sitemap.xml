@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://magazin-demo-alin.onrender.com/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://magazin-demo-alin.onrender.com/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#blog</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#cont</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#favorite</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-cum-alegi-rochia-eleganta</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-sacou-blazer-ghid</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-culori-imbracaminte-asortare</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-marimea-potrivita-online</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-tinute-birou-elegante</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/index.html#articol-accesorii-elegante</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/termeni.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/confidentialitate-gdpr.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/cookie.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/retur.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/anpc.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://magazin-demo-alin.onrender.com/contact.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
