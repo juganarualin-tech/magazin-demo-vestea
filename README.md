@@ -92,3 +92,8 @@ Validări: telefon românesc, cod poștal 6 cifre pentru România, CUI valid pen
 
 ## Variante de culoare (actualizat)
 Fiecare variantă arată același produs în culoarea respectivă (pozele produsului recolorate puternic: roșul e roșu, negrul e negru), nu poze cu alte produse. Din admin clientul poate înlocui cu pozele exacte pe fiecare culoare.
+
+## Reparare mobil (categorii / carusel / coș)
+- Categoriile nu mai depășesc dreapta pe mobil: grilele folosesc `minmax(0,1fr)`, meniul din stânga și panoul „Categorii” sunt limitate la lățimea ecranului, textul lung se rupe în interior.
+- Titlul caruselului („Produse noi”) nu mai e tăiat: antetul caruselului are `min-width:0`, titlu 28px pe mobil (26px sub 400px) și săgeți de 38px.
+- În coș, butonul „Șterge” nu se mai suprapune peste „+” (nu mai e constrâns la 30×30px ca butoanele −/+), iar rândul cuponului (input + „Aplică cuponul” + „Elimină”) se așază pe grid fără suprapuneri, inclusiv sub 400px.

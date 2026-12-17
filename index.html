@@ -409,6 +409,64 @@ nav .btn:hover{transform:none;box-shadow:none;color:#1d1d1f;text-decoration:unde
 @media(max-width:640px){header{padding:14px 16px}.logo-header .logo-name{font-size:22px}.logo-header .logo-by{font-size:12.5px}nav{gap:16px}nav .btn{font-size:17px}.benefits{grid-template-columns:1fr 1fr;gap:12px}.benefit{padding:18px;gap:12px}.benefit-icon{flex-basis:52px;width:52px;height:52px}.benefit-icon svg{width:27px;height:27px}.benefit-copy b{font-size:17px}.carousel-btn.next{width:64px;height:50px;font-size:28px}}
 /* Butoane Adaugă: text centrat */
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}.card .row .btn{flex:1 1 0}.product-actions .btn{text-align:center;justify-content:center}
+/* === Reparare mobil: depășire dreapta categorii, titlu carusel tăiat, Șterge/cupon suprapuse === */
+html,body{overflow-x:clip}
+.home-top,.home-top>*,.left-menu,.promo-wrap,.promo-carousel,.home-carousel,.top-products{min-width:0;max-width:100%}
+.left-menu button{min-width:0;max-width:100%}
+.left-menu button>span:first-child{min-width:0;overflow-wrap:anywhere}
+.left-menu .left-arrow{flex:0 0 auto}
+.top-cats-panel{box-sizing:border-box;max-width:calc(100vw - 24px)}
+.top-cats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.top-cat,.top-cat-text{min-width:0;max-width:100%}
+.top-cat b,.top-cat-count{overflow-wrap:anywhere}
+.cats .chip{max-width:100%;overflow-wrap:anywhere}
+.carousel-head{min-width:0;max-width:100%}
+.carousel-head>div:first-child{min-width:0;flex:1 1 auto}
+.carousel-head h2,.carousel-head p{overflow-wrap:break-word}
+.carousel-arrows{flex:0 0 auto}
+.qty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qty>button{flex:0 0 auto}
+.qty .qty-delete{width:auto;height:auto;min-height:38px;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.coupon-row{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;max-width:100%}
+.coupon-row input{flex:1 1 180px;min-width:0;width:auto}
+.coupon-row .btn{flex:0 1 auto;white-space:nowrap}
+@media(max-width:900px){
+ .home-top{grid-template-columns:minmax(0,1fr)}
+ .left-menu{width:100%}
+ .top-cats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-layout{grid-template-columns:minmax(0,1fr)}
+ .filters-sidebar,.catalog-main{min-width:0;max-width:100%}
+}
+@media(max-width:640px){
+ header,nav{max-width:100%}
+ nav{gap:12px}
+ .home-top{margin:16px}
+ .left-menu{padding:20px 16px}
+ .left-menu button{padding:14px;font-size:17px}
+ .top-cats-panel{left:12px;right:12px;width:auto;padding:16px}
+ .top-cats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .top-cat-text{padding:12px}
+ .top-cat b{font-size:15px}
+ .top-cat-count{font-size:12px;gap:4px}
+ .carousel-head{gap:10px;align-items:flex-start}
+ .carousel-head h2,.top-products .carousel-head h2{font-size:28px;line-height:1.15}
+ .carousel-head .eyebrow{letter-spacing:.18em}
+ .carousel-arrows{gap:6px}
+ .arrow-btn{width:38px;height:38px;font-size:22px}
+ .panel{width:100%;max-width:100vw;padding:20px 16px}
+ .line{min-width:0}
+ .line>*{min-width:0}
+ .coupon-row{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .coupon-row input{width:100%}
+ .coupon-row .btn{padding:10px 14px}
+ .coupon-row .coupon-remove{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:400px){
+ .top-cats-grid{grid-template-columns:minmax(0,1fr)}
+ .coupon-row{grid-template-columns:minmax(0,1fr)}
+ .coupon-row .btn{width:100%}
+ .carousel-head h2,.top-products .carousel-head h2{font-size:26px}
+}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -892,9 +950,9 @@ function checkoutFormHTML(){const counties='Alba,Arad,Argeș,Bacău,Bihor,Bistri
  <p class="muted" style="text-align:center;margin:0">Demo de prezentare: comanda se salvează în admin, fără plată reală.</p></form>`}
 function openCart(){$('cartDrawer').classList.add('open');renderCart()}
 function renderCart(){captureCheckoutState();const total=cartTotal(), disc=couponDiscount(total), ship=checkoutShipping(total,disc);
- $('cartItems').innerHTML=cart.length?cart.map((i,idx)=>{const p=products.find(x=>x.id===i.id);if(!p)return'';return `<div class="line"><div><b>${esc(p.name)}</b><br><span class="muted">Culoare ${esc(i.color||p.color)} • Mărime ${esc(i.size)}</span><div class="qty"><button onclick="qty(${idx},-1)">−</button> ${i.qty} <button onclick="qty(${idx},1)">+</button> <button class="btn" onclick="removeItem(${idx})">Șterge</button></div></div><b>${money(p.price*i.qty)}</b></div>`}).join(''):'<p class="muted">Coșul este gol.</p>';
+ $('cartItems').innerHTML=cart.length?cart.map((i,idx)=>{const p=products.find(x=>x.id===i.id);if(!p)return'';return `<div class="line"><div><b>${esc(p.name)}</b><br><span class="muted">Culoare ${esc(i.color||p.color)} • Mărime ${esc(i.size)}</span><div class="qty"><button onclick="qty(${idx},-1)">−</button> ${i.qty} <button onclick="qty(${idx},1)">+</button> <button class="btn qty-delete" onclick="removeItem(${idx})">Șterge</button></div></div><b>${money(p.price*i.qty)}</b></div>`}).join(''):'<p class="muted">Coșul este gol.</p>';
  $('checkout').innerHTML=cart.length?`<div class="checkout-total"><div class="line"><span>Subtotal</span><b>${money(total)}</b></div>${disc?`<div class="line"><span>Reducere cupon <b class="coupon-code">${esc(appliedCoupon)}</b></span><b>−${money(disc)}</b></div>`:''}<div class="line"><span>Livrare (${deliveryMethodLabel(checkoutState.deliveryMethod)})</span><b>${ship?money(ship):'Gratuită'}</b></div><div class="line"><span><b>Total de plată</b></span><b style="font-size:24px">${money(total-disc+ship)}</b></div></div>
- <div style="display:flex;gap:8px;margin:14px 0"><input id="couponInput" placeholder="Cod cupon (ex: VESTEA10)" value="${esc(appliedCoupon)}" style="text-transform:uppercase"><button type="button" class="btn" onclick="applyCoupon()">Aplică cuponul</button>${appliedCoupon?'<button type="button" class="btn" onclick="removeCoupon()">Elimină</button>':''}</div><div id="couponMsg">${couponMsg(total)}</div>
+ <div class="coupon-row"><input id="couponInput" placeholder="Cod cupon (ex: VESTEA10)" value="${esc(appliedCoupon)}" style="text-transform:uppercase"><button type="button" class="btn" onclick="applyCoupon()">Aplică cuponul</button>${appliedCoupon?'<button type="button" class="btn coupon-remove" onclick="removeCoupon()">Elimină</button>':''}</div><div id="couponMsg">${couponMsg(total)}</div>
  <h3 style="font-size:28px;margin:24px 0 4px">Checkout complet</h3><p class="muted">Date contact, adresă, facturare cu CUI pentru firmă, livrare și plată.</p>${checkoutFormHTML()}`:'';
  prefillCheckout();render()}
 function qty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);save();renderCart()}
