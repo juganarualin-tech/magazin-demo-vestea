@@ -17,6 +17,7 @@ Interfață modernă, luminoasă, inspirată din magazinele online moderne: card
 Home:
 - hero + beneficii
 - carusel mare promoții (4 slide-uri, auto-rotire, săgeți, puncte, swipe)
+- carusel „Produse noi” sub banner/beneficii
 - carusel „Promoții”
 - carusel „Noutăți”
 - bandă promoție livrare gratuită peste 200 lei
