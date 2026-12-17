@@ -526,6 +526,39 @@ html,body{overflow-x:clip}
  .home-top .promo-copy h2{font-size:27px}
 }
 
+/* === Mobil compact: meniu simplu, derulare în jos, încape pe ecran === */
+@media(max-width:900px){
+ header{padding:9px 12px!important;gap:9px}
+ .menu-burger{flex-basis:42px;width:42px;height:42px;border-radius:11px;gap:5px}
+ .menu-burger span{width:21px}
+ .mobile-drawer .drawer-panel{width:min(86vw,340px);height:100dvh;max-height:100dvh;padding:0 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ .drawer-head{position:sticky;top:0;z-index:2;background:#fdf6ec;margin:0 -14px 4px;padding:12px 14px 10px;border-bottom:1px solid #ead9bd}
+ .drawer-head .drawer-logo{font-size:22px;line-height:1.05}
+ .drawer-head .drawer-logo small{display:inline;font-size:11px;margin:0 0 0 6px}
+ .drawer-close{flex-basis:40px;width:40px;height:40px;font-size:22px}
+ .drawer-section{font-size:11px;letter-spacing:.12em;margin:13px 2px 6px}
+ .drawer-list{gap:0;background:#fff;border:1px solid #ead9bd;border-radius:14px;overflow:hidden}
+ .drawer-list button{min-height:44px;padding:10px 12px;font-size:16px;font-weight:600;background:#fff;border:0;border-bottom:1px solid #f0e4d2;border-radius:0}
+ .drawer-list button:last-child{border-bottom:0}
+ .drawer-list button:active{background:#f7ead2}
+ .drawer-list button.active{background:#f3e2cf}
+ .drawer-list button .drawer-count{font-size:12px;background:#fff8ec;border:1px solid #ead9bd;border-radius:99px;padding:2px 7px}
+ .drawer-list button .left-arrow{font-size:19px}
+ .drawer-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:none;border:0;border-radius:0;overflow:visible}
+ .drawer-quick button{justify-content:center;text-align:center;min-height:42px;padding:9px 4px;font-size:14.5px;font-weight:800;background:#fff8ec;border:1px solid #ead9bd;border-radius:11px}
+ .drawer-quick button .left-arrow{display:none}
+ .drawer-gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:none;border:0;border-radius:0;overflow:visible}
+ .drawer-gens button{justify-content:center;text-align:center;min-height:42px;padding:9px 2px;font-size:14.5px;font-weight:800;background:#fff8ec;border:1px solid #ead9bd;border-radius:11px;white-space:nowrap}
+ .drawer-gens button.all{grid-column:auto;min-height:42px}
+ .drawer-gens button.active{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+}
+@media(max-width:380px){
+ .mobile-drawer .drawer-panel{width:min(90vw,320px);padding-left:11px;padding-right:11px}
+ .drawer-head{margin-left:-11px;margin-right:-11px;padding-left:11px;padding-right:11px}
+ .drawer-list button{font-size:15.5px;padding:9px 10px}
+ .drawer-quick button,.drawer-gens button{font-size:13.5px}
+}
+
 /* === Poză banner clicabilă spre categoria ei === */
 .promo-slide .promo-img-link{border:0;padding:0;margin:0;background:none;cursor:pointer;display:block;width:100%;height:100%;min-width:0;overflow:hidden}
 .promo-slide .promo-img-link img{width:100%;height:100%;display:block;transition:transform .45s ease}
@@ -543,7 +576,7 @@ html,body{overflow-x:clip}
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
 <nav><span class="top-cats-wrap"><button class="btn top-cats-btn" id="topCatsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="topCatsPanel" onclick="toggleTopCats(event)">Categorii</button><div class="top-cats-panel" id="topCatsPanel" hidden role="menu" aria-label="Toate categoriile"><h3>Damă • Bărbați • Copii</h3><p>Alege întâi Damă, Bărbați sau Copii, apoi categoria — se deschide direct aici, sus.</p><div class="top-cats-grid" id="topCatsGrid"></div></div></span><button class="btn" onclick="scrollToId('produse')">Produse</button><button class="btn" id="accountBtn" onclick="scrollToId('cont')">Cont</button><button class="btn" onclick="openCart()">Coș<span id="cartCount" hidden>0</span></button></nav></header>
-<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true"><div class="drawer-backdrop" onclick="closeMobileMenu()"></div><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Meniu categorii"><div class="drawer-head"><div class="drawer-logo">VESTEA<small>- creat de Alin J</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Închide meniul" onclick="closeMobileMenu()">×</button></div><div class="drawer-section">Meniu</div><div class="drawer-list"><button type="button" onclick="mobileGo('produse')"><span>Produse</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="mobileGo('cont')"><span>Contul meu</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="closeMobileMenu();openCart()"><span>Coș</span><span class="left-arrow" aria-hidden="true">›</span></button></div><div class="drawer-section">Pentru cine?</div><div class="drawer-list drawer-gens" id="drawerGens"></div><div class="drawer-section">Categorii</div><div class="drawer-list" id="drawerCats"></div></aside></div>
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true"><div class="drawer-backdrop" onclick="closeMobileMenu()"></div><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Meniu categorii"><div class="drawer-head"><div class="drawer-logo">VESTEA<small>- creat de Alin J</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Închide meniul" onclick="closeMobileMenu()">×</button></div><div class="drawer-list drawer-quick"><button type="button" onclick="mobileGo('produse')"><span>Produse</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="mobileGo('cont')"><span>Cont</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="closeMobileMenu();openCart()"><span>Coș</span><span class="left-arrow" aria-hidden="true">›</span></button></div><div class="drawer-section">Pentru cine?</div><div class="drawer-list drawer-gens" id="drawerGens"></div><div class="drawer-section">Categorii</div><div class="drawer-list" id="drawerCats"></div></aside></div>
 
 
 <main id="homePage">
@@ -799,7 +832,7 @@ function genCount(g){return products.filter(p=>productGen(p)===g).length}
 function renderMobileMenu(){
  const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
  const dc=$('drawerCats'),dg=$('drawerGens');if(!dc||!dg)return;
- dg.innerHTML=['Toate',...GENS].map(g=>`<button type="button" class="${g==='Toate'?'all ':''}${activeGen===g?'active':''}" onclick="chooseMobileGen('${g}')"><span>${g==='Toate'?'Toate produsele':g}</span></button>`).join('');
+ dg.innerHTML=['Toate',...GENS].map(g=>`<button type="button" class="${g==='Toate'?'all ':''}${activeGen===g?'active':''}" onclick="chooseMobileGen('${g}')"><span>${g}</span></button>`).join('');
  dc.innerHTML=`<button type="button" class="${activeCat==='Toate'?'active':''}" onclick="chooseMobileCat('Toate')"><span>Toate categoriile</span><span class="drawer-count">${products.length}</span><span class="left-arrow" aria-hidden="true">›</span></button>`
   +cats.map(c=>{const n=products.filter(p=>p.cat===c&&(activeGen==='Toate'||productGen(p)===activeGen)).length;return `<button type="button" class="${activeCat===c?'active':''}" onclick="chooseMobileCat('${esc(c)}')"><span>${esc(c)}</span><span class="drawer-count">${n}</span><span class="left-arrow" aria-hidden="true">›</span></button>`}).join('');
 }

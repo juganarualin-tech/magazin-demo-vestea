@@ -104,3 +104,6 @@ Fiecare variantă arată același produs în culoarea respectivă (pozele produs
 ## Poză banner clicabilă
 - Poza din fiecare slide al bannerului principal este clicabilă (buton cu `aria-label`/`title`, cursor pointer, hover cu zoom ușor, focus vizibil) și duce direct la categoria slide-ului, filtrând catalogul: rochie → **Rochii**, palton → **Geci & Paltoane**, tricou → **Tricouri**, ținută → **Ținute & Seturi** (aceeași destinație ca butonul „Vezi …” din slide).
 - Funcționează pe desktop și pe mobil (banner lat 16/9, poza deasupra textului). Swipe-ul caruselului rămâne funcțional: după un swipe, click-ul accidental este suprimat, deci nu sare la categorie când utilizatorul doar schimbă slide-ul.
+
+## Meniu mobil compact (17.12.2026)
+Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produse/Cont/Coș pe un rând, Toate/Damă/Bărbați/Copii pe un rând, apoi categoriile ca listă simplă cu rânduri de 44px. Antetul meniului rămâne fix sus, conținutul se derulează în jos în interiorul meniului (100dvh, fără depășiri laterale), ușor de navigat cu degetul.
