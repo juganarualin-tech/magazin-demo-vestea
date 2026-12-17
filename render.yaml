@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: magazin-demo-alin
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
