@@ -467,19 +467,93 @@ html,body{overflow-x:clip}
  .coupon-row .btn{width:100%}
  .carousel-head h2,.top-products .carousel-head h2{font-size:26px}
 }
+
+/* === Mobil: meniu 3 linii în stânga + sertar mare categorii + banner lat === */
+.menu-burger{display:none}
+.mobile-drawer{display:none}
+@media(max-width:900px){
+ header{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px;padding:12px 14px!important;max-width:100%}
+ .menu-burger{display:inline-flex;flex:0 0 46px;width:46px;height:46px;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff8ec;border:1px solid #ead9bd;border-radius:13px;padding:0;cursor:pointer}
+ .menu-burger span{display:block;width:24px;height:3px;border-radius:99px;background:#1d1d1f}
+ .menu-burger:active{background:#f3e2cf}
+ .logo-header{flex:1 1 auto;min-width:0;gap:7px!important;flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden}
+ .logo-header .logo-name{font-size:23px!important;flex:0 0 auto}
+ .logo-header .logo-by{font-size:11.5px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ header nav{flex:0 0 auto;width:auto!important;overflow:visible!important;padding:0!important;gap:8px}
+ header nav .top-cats-wrap,header nav .btn:not(:last-child){display:none!important}
+ header nav .btn:last-child{font-size:17px;padding:8px 4px;white-space:nowrap}
+ /* categoriile nu mai ocupă ecranul: stau în sertarul mare */
+ .home-top{grid-template-columns:minmax(0,1fr)!important;margin:12px!important;gap:0}
+ .home-top .left-menu{display:none!important}
+ /* banner lat pe telefon, nu pătrat */
+ .home-top .promo-slide{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;border-radius:22px;overflow:hidden}
+ .home-top .promo-slide img{order:-1;width:100%;height:auto!important;min-height:0!important;max-height:none;aspect-ratio:16/9;object-fit:cover;object-position:center center;display:block}
+ .home-top .promo-copy{padding:22px 22px 26px!important;gap:12px}
+ .home-top .promo-copy h2{font-size:30px;line-height:1.12}
+ .home-top .promo-tag{font-size:16px}
+ .home-top .promo-price{font-size:22px}
+ .home-top .promo-copy .btn.primary{padding:14px 28px;font-size:18px;align-self:flex-start}
+ .carousel-btn.next{width:56px!important;height:46px!important;font-size:26px;right:8px}
+ /* sertar mare din stânga */
+ .mobile-drawer{display:block;position:fixed;inset:0;z-index:200;visibility:hidden}
+ .mobile-drawer .drawer-backdrop{position:absolute;inset:0;background:rgba(29,25,20,.48);opacity:0;transition:opacity .25s}
+ .mobile-drawer .drawer-panel{position:absolute;top:0;left:0;bottom:0;width:min(88vw,360px);max-width:100vw;background:#fdf6ec;box-shadow:24px 0 60px rgba(60,45,25,.25);transform:translateX(-102%);transition:transform .28s ease;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:18px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+ .mobile-drawer.open{visibility:visible}
+ .mobile-drawer.open .drawer-backdrop{opacity:1}
+ .mobile-drawer.open .drawer-panel{transform:translateX(0)}
+ .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 16px;min-width:0}
+ .drawer-head .drawer-logo{font-size:26px;font-weight:900;color:#1d1d1f;white-space:nowrap}
+ .drawer-head .drawer-logo small{display:block;font-size:12px;font-weight:700;color:#7a6a58;margin-top:2px}
+ .drawer-close{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid #ead9bd;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#1d1d1f}
+ .drawer-section{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#b7794c;margin:18px 4px 10px}
+ .drawer-section:first-of-type{margin-top:4px}
+ .drawer-list{display:flex;flex-direction:column;gap:9px;min-width:0}
+ .drawer-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:100%;min-width:0;min-height:54px;text-align:left;background:#fff8ec;border:1px solid #ead9bd;border-radius:14px;padding:14px 16px;font-size:18px;font-weight:600;color:#1d1d1f;cursor:pointer;box-sizing:border-box}
+ .drawer-list button>span:first-child{min-width:0;overflow-wrap:anywhere}
+ .drawer-list button .drawer-count{flex:0 0 auto;font-size:13px;font-weight:800;color:#8a7a68}
+ .drawer-list button .left-arrow{flex:0 0 auto;color:#b7794c;font-size:22px;font-weight:900}
+ .drawer-list button.active{background:#f3e2cf;border-color:#d9bd8f}
+ .drawer-gens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .drawer-gens button{justify-content:center;text-align:center;padding:13px 6px;font-size:16px;font-weight:800;min-height:50px}
+ .drawer-gens button.all{grid-column:1/-1;min-height:48px}
+ body.menu-open{overflow:hidden}
+}
+@media(min-width:641px) and (max-width:900px){.home-top .promo-slide img{height:340px!important;aspect-ratio:auto}}
+@media(max-width:380px){
+ .logo-header .logo-name{font-size:20px!important}
+ .logo-header .logo-by{font-size:10.5px!important}
+ header nav .btn:last-child{font-size:16px}
+ .home-top .promo-copy h2{font-size:27px}
+}
+
+/* === Poză banner clicabilă spre categoria ei === */
+.promo-slide .promo-img-link{border:0;padding:0;margin:0;background:none;cursor:pointer;display:block;width:100%;height:100%;min-width:0;overflow:hidden}
+.promo-slide .promo-img-link img{width:100%;height:100%;display:block;transition:transform .45s ease}
+.promo-slide .promo-img-link:hover img{transform:scale(1.03)}
+.promo-slide .promo-img-link:focus-visible{outline:3px solid #b7794c;outline-offset:-3px}
+@media(max-width:900px){
+ .home-top .promo-slide .promo-img-link{order:-1;width:100%;height:auto;aspect-ratio:16/9}
+ .home-top .promo-slide .promo-img-link img{width:100%;height:100%!important;min-height:0!important;aspect-ratio:auto;object-fit:cover;object-position:center center}
+}
+@media(min-width:641px) and (max-width:900px){
+ .home-top .promo-slide .promo-img-link{height:340px;aspect-ratio:auto}
+ .home-top .promo-slide .promo-img-link img{height:100%!important}
+}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
-<header><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
+<header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
 <nav><span class="top-cats-wrap"><button class="btn top-cats-btn" id="topCatsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="topCatsPanel" onclick="toggleTopCats(event)">Categorii</button><div class="top-cats-panel" id="topCatsPanel" hidden role="menu" aria-label="Toate categoriile"><h3>Damă • Bărbați • Copii</h3><p>Alege întâi Damă, Bărbați sau Copii, apoi categoria — se deschide direct aici, sus.</p><div class="top-cats-grid" id="topCatsGrid"></div></div></span><button class="btn" onclick="scrollToId('produse')">Produse</button><button class="btn" id="accountBtn" onclick="scrollToId('cont')">Cont</button><button class="btn" onclick="openCart()">Coș<span id="cartCount" hidden>0</span></button></nav></header>
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true"><div class="drawer-backdrop" onclick="closeMobileMenu()"></div><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Meniu categorii"><div class="drawer-head"><div class="drawer-logo">VESTEA<small>- creat de Alin J</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Închide meniul" onclick="closeMobileMenu()">×</button></div><div class="drawer-section">Meniu</div><div class="drawer-list"><button type="button" onclick="mobileGo('produse')"><span>Produse</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="mobileGo('cont')"><span>Contul meu</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="closeMobileMenu();openCart()"><span>Coș</span><span class="left-arrow" aria-hidden="true">›</span></button></div><div class="drawer-section">Pentru cine?</div><div class="drawer-list drawer-gens" id="drawerGens"></div><div class="drawer-section">Categorii</div><div class="drawer-list" id="drawerCats"></div></aside></div>
+
 
 <main id="homePage">
 <div class="home-top"><aside class="left-menu" aria-label="Meniu Damă Bărbați Copii și categorii"><h3>Categorii</h3><div id="leftMenu"></div></aside><div class="promo-wrap" aria-label="Carusel promoții">
 <div class="promo-carousel" id="promoCarousel">
 <div class="promo-track" id="promoTrack">
-<article class="promo-slide s1"><div class="promo-copy"><span class="promo-tag">PROMOȚIE&nbsp;&nbsp;-20%</span><h2>Rochii elegante pentru seri speciale</h2><p>Modele premium, culori superbe și mărimi XS–XXL. Alege rochia perfectă pentru evenimentul tău.</p><div class="promo-price">De la <span>179 lei</span></div><button class="btn primary" onclick="setCat('Rochii')">Vezi rochiile</button></div><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=80" alt="Rochie elegantă la promoție"></article>
-<article class="promo-slide s2"><div class="promo-copy"><span class="promo-tag">Sezon rece • Nou</span><h2>Geci și paltoane călduroase</h2><p>Ținute moderne pentru iarnă, cu finisaje premium și livrare gratuită la comenzi peste 200 lei.</p><div class="promo-price">De la <span>259 lei</span></div><button class="btn primary" onclick="setCat('Geci &amp; Paltoane')">Vezi gecile</button></div><img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&q=80" alt="Palton elegant la promoție"></article>
-<article class="promo-slide s3"><div class="promo-copy"><span class="promo-tag">Best deal • Sub 100 lei</span><h2>Tricouri esențiale pentru fiecare zi</h2><p>Basic premium, confortabil și ușor de asortat. Completează-ți garderoba cu piese care merg cu orice.</p><div class="promo-price">De la <span>79 lei</span></div><button class="btn primary" onclick="setCat('Tricouri')">Vezi tricourile</button></div><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80" alt="Tricou alb la promoție"></article>
-<article class="promo-slide s4"><div class="promo-copy"><span class="promo-tag">Colecție nouă</span><h2>Ținute complete, gata de purtat</h2><p>Seturi moderne și elegante, gândite ca să arăți impecabil fără efort, zi de zi.</p><div class="promo-price">De la <span>249 lei</span></div><button class="btn primary" onclick="setCat('Ținute &amp; Seturi')">Vezi ținutele</button></div><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" alt="Ținută elegantă la promoție"></article>
+<article class="promo-slide s1"><div class="promo-copy"><span class="promo-tag">PROMOȚIE&nbsp;&nbsp;-20%</span><h2>Rochii elegante pentru seri speciale</h2><p>Modele premium, culori superbe și mărimi XS–XXL. Alege rochia perfectă pentru evenimentul tău.</p><div class="promo-price">De la <span>179 lei</span></div><button class="btn primary" onclick="setCat('Rochii')">Vezi rochiile</button></div><button type="button" class="promo-img-link" onclick="setCat('Rochii')" aria-label="Vezi categoria Rochii" title="Vezi categoria Rochii"><img draggable="false" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=80" alt="Rochie elegantă la promoție"></button></article>
+<article class="promo-slide s2"><div class="promo-copy"><span class="promo-tag">Sezon rece • Nou</span><h2>Geci și paltoane călduroase</h2><p>Ținute moderne pentru iarnă, cu finisaje premium și livrare gratuită la comenzi peste 200 lei.</p><div class="promo-price">De la <span>259 lei</span></div><button class="btn primary" onclick="setCat('Geci &amp; Paltoane')">Vezi gecile</button></div><button type="button" class="promo-img-link" onclick="setCat('Geci &amp; Paltoane')" aria-label="Vezi categoria Geci și Paltoane" title="Vezi categoria Geci și Paltoane"><img draggable="false" src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&q=80" alt="Palton elegant la promoție"></button></article>
+<article class="promo-slide s3"><div class="promo-copy"><span class="promo-tag">Best deal • Sub 100 lei</span><h2>Tricouri esențiale pentru fiecare zi</h2><p>Basic premium, confortabil și ușor de asortat. Completează-ți garderoba cu piese care merg cu orice.</p><div class="promo-price">De la <span>79 lei</span></div><button class="btn primary" onclick="setCat('Tricouri')">Vezi tricourile</button></div><button type="button" class="promo-img-link" onclick="setCat('Tricouri')" aria-label="Vezi categoria Tricouri" title="Vezi categoria Tricouri"><img draggable="false" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80" alt="Tricou alb la promoție"></button></article>
+<article class="promo-slide s4"><div class="promo-copy"><span class="promo-tag">Colecție nouă</span><h2>Ținute complete, gata de purtat</h2><p>Seturi moderne și elegante, gândite ca să arăți impecabil fără efort, zi de zi.</p><div class="promo-price">De la <span>249 lei</span></div><button class="btn primary" onclick="setCat('Ținute &amp; Seturi')">Vezi ținutele</button></div><button type="button" class="promo-img-link" onclick="setCat('Ținute &amp; Seturi')" aria-label="Vezi categoria Ținute și Seturi" title="Vezi categoria Ținute și Seturi"><img draggable="false" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80" alt="Ținută elegantă la promoție"></button></article>
 </div>
 <button class="carousel-btn prev" aria-label="Promoția anterioară" onclick="promoMove(-1)">‹</button>
 <button class="carousel-btn next" aria-label="Promoția următoare" onclick="promoMove(1)">›</button>
@@ -721,9 +795,32 @@ function goHome(section){showHomePage();if(section){history.pushState(null,'','#
 function scrollToId(id){const pp=$('productPage');if(pp&&!pp.hidden){goHome(id);return}const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 function catsList(gen){gen=gen||activeGen;const scope=gen==='Toate'?products:products.filter(p=>productGen(p)===gen);return ['Toate',...new Set(scope.map(p=>p.cat))]}
 function genCount(g){return products.filter(p=>productGen(p)===g).length}
+
+function renderMobileMenu(){
+ const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
+ const dc=$('drawerCats'),dg=$('drawerGens');if(!dc||!dg)return;
+ dg.innerHTML=['Toate',...GENS].map(g=>`<button type="button" class="${g==='Toate'?'all ':''}${activeGen===g?'active':''}" onclick="chooseMobileGen('${g}')"><span>${g==='Toate'?'Toate produsele':g}</span></button>`).join('');
+ dc.innerHTML=`<button type="button" class="${activeCat==='Toate'?'active':''}" onclick="chooseMobileCat('Toate')"><span>Toate categoriile</span><span class="drawer-count">${products.length}</span><span class="left-arrow" aria-hidden="true">›</span></button>`
+  +cats.map(c=>{const n=products.filter(p=>p.cat===c&&(activeGen==='Toate'||productGen(p)===activeGen)).length;return `<button type="button" class="${activeCat===c?'active':''}" onclick="chooseMobileCat('${esc(c)}')"><span>${esc(c)}</span><span class="drawer-count">${n}</span><span class="left-arrow" aria-hidden="true">›</span></button>`}).join('');
+}
+function toggleMobileMenu(force){
+ const d=$('mobileDrawer'),b=$('menuBurger');if(!d)return;
+ const open=typeof force==='boolean'?force:!d.classList.contains('open');
+ if(open)renderMobileMenu();
+ d.classList.toggle('open',open);d.setAttribute('aria-hidden',String(!open));
+ if(b)b.setAttribute('aria-expanded',String(open));
+ document.body.classList.toggle('menu-open',open);
+ if(open){const c=$('drawerClose');if(c)c.focus()}
+}
+function closeMobileMenu(){toggleMobileMenu(false)}
+function chooseMobileCat(c){closeMobileMenu();setCat(c)}
+function chooseMobileGen(g){closeMobileMenu();setGen(g)}
+function mobileGo(id){closeMobileMenu();scrollToId(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMobileMenu()});
 function renderLeftMenu(){const el=$('leftMenu');if(!el)return;
  const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
- el.innerHTML=cats.map(c=>`<button class="${activeCat===c?'active':''}" onclick="setCat('${esc(c)}')"><span>${esc(c)}</span><span class="left-arrow" aria-hidden="true">›</span></button>`).join('')}
+ el.innerHTML=cats.map(c=>`<button class="${activeCat===c?'active':''}" onclick="setCat('${esc(c)}')"><span>${esc(c)}</span><span class="left-arrow" aria-hidden="true">›</span></button>`).join('');renderMobileMenu()}
 function setGen(g,cat){activeGen=g;activeCat=cat||'Toate';initFilters();render();if(window.innerWidth<=640&&$('filtersSidebar'))$('filtersSidebar').classList.remove('open');scrollToId('produse')}
 function initFilters(){
  const scope=activeGen==='Toate'?products:products.filter(p=>productGen(p)===activeGen);
@@ -794,9 +891,10 @@ function promoMove(dir){promoGo(promoIndex+dir);restartPromo()}
 function restartPromo(){clearInterval(promoTimer);promoTimer=setInterval(()=>promoGo(promoIndex+1),5200)}
 function initPromo(){const track=$('promoTrack');if(!track)return;
  $('promoDots').innerHTML=[...track.children].map((_,i)=>`<button class="promo-dot ${i===0?'active':''}" aria-label="Promoția ${i+1}" onclick="promoGo(${i});restartPromo()"></button>`).join('');
- const box=$('promoCarousel');let startX=null;
+ const box=$('promoCarousel');let startX=null,suppressPromoClick=false;
  box.addEventListener('pointerdown',e=>{startX=e.clientX});
- box.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX;if(Math.abs(dx)>45)promoMove(dx<0?1:-1);startX=null});
+ box.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX;if(Math.abs(dx)>45){suppressPromoClick=true;setTimeout(()=>suppressPromoClick=false,350);promoMove(dx<0?1:-1)}startX=null});
+ box.addEventListener('click',e=>{if(suppressPromoClick){e.preventDefault();e.stopPropagation();suppressPromoClick=false}},true);
  box.addEventListener('mouseenter',()=>clearInterval(promoTimer));box.addEventListener('mouseleave',restartPromo);
  promoGo(0);restartPromo()}
 function resetFilters(){activeGen='Toate';activeCat='Toate';$('q').value='';$('color').value='';$('size').value='';$('sort').value='';initFilters();render()}

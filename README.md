@@ -2,6 +2,9 @@
 
 Header ca logo, stânga sus: **VESTEA** mare, lângă el mai mic **creat de Alin J**.
 
+
+**Mobil (≤900px):** meniu cu **3 linii în stânga** headerului; la apăsare se deschide **mare, din stânga** (88% din ecran, max 360px), cu Produse / Contul meu / Coș, Damă / Bărbați / Copii și toate categoriile cu număr de produse; se închide cu ×, apăsare în afara meniului, Esc sau la alegerea unei categorii. Meniul de categorii nu mai ocupă homepage-ul pe telefon, headerul rămâne pe un rând (☰ + VESTEA + Coș), fără depășiri în dreapta. **Bannerul pe telefon e lat (16:9)**, nu pătrat, poza centrată, textul sub poză.
+
 Interfață modernă, luminoasă, inspirată din magazinele online moderne: carduri cu hover și zoom pe poză, butoane rotunjite, umbre fine, responsive mobil / tabletă / desktop.
 
 **Categorii de sus, elegante, cu poză pe desktop:** click pe butonul „Categorii” din header → toate categoriile se deschid direct sub header, **3 pe rând, 3 rânduri** (Toate produsele + 8 categorii), fiecare cu **poză reprezentativă pe desktop** (ex. tricou la Tricouri, sacou la Sacouri & Blazere, geantă la Accesorii elegante) și numărul de produse; **pe mobil și tabletă categoriile sunt fără poză**, doar nume + număr de produse, curat și rapid. Alegerea unei categorii filtrează catalogul. Se închide la click în afară, pe Esc sau din nou pe buton.
@@ -97,3 +100,7 @@ Fiecare variantă arată același produs în culoarea respectivă (pozele produs
 - Categoriile nu mai depășesc dreapta pe mobil: grilele folosesc `minmax(0,1fr)`, meniul din stânga și panoul „Categorii” sunt limitate la lățimea ecranului, textul lung se rupe în interior.
 - Titlul caruselului („Produse noi”) nu mai e tăiat: antetul caruselului are `min-width:0`, titlu 28px pe mobil (26px sub 400px) și săgeți de 38px.
 - În coș, butonul „Șterge” nu se mai suprapune peste „+” (nu mai e constrâns la 30×30px ca butoanele −/+), iar rândul cuponului (input + „Aplică cuponul” + „Elimină”) se așază pe grid fără suprapuneri, inclusiv sub 400px.
+
+## Poză banner clicabilă
+- Poza din fiecare slide al bannerului principal este clicabilă (buton cu `aria-label`/`title`, cursor pointer, hover cu zoom ușor, focus vizibil) și duce direct la categoria slide-ului, filtrând catalogul: rochie → **Rochii**, palton → **Geci & Paltoane**, tricou → **Tricouri**, ținută → **Ținute & Seturi** (aceeași destinație ca butonul „Vezi …” din slide).
+- Funcționează pe desktop și pe mobil (banner lat 16/9, poza deasupra textului). Swipe-ul caruselului rămâne funcțional: după un swipe, click-ul accidental este suprimat, deci nu sare la categorie când utilizatorul doar schimbă slide-ul.
