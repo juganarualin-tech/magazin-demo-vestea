@@ -8,6 +8,8 @@ Interfață modernă, luminoasă, inspirată din magazinele online moderne: card
 
 **Damă / Bărbați / Copii:** meniu în header și în stânga grupat pe gen, filtre „Pentru cine?” în catalog, categorii și mărimi adaptate (copii: 0-6 luni … 10-11 ani), 35 produse Damă, 33 Bărbați, 12 Copii cu poze reale. Adminul are câmp „Pentru cine?” și CSV are coloana `gen`.
 
+- **Meniu stânga fără poze/pictograme:** doar text (Damă / Bărbați / Copii + categorii și număr de produse).
+
 **8 categorii elegante:** Rochii, Bluze & Cămăși, Tricouri, Pantaloni & Jeans, Geci & Paltoane, Ținute & Seturi, **Sacouri & Blazere** (8 produse noi) și **Accesorii elegante** (8 produse noi: genți, ceasuri, ochelari, rucsac) — total **80 produse**, toate cu descriere, preț, culoare, mărimi, stoc, 4 poze și 4 variante de culoare.
 
 **SEO complet pentru Google:** titlu și meta description optimizate în română, meta keywords, robots/googlebot (index, follow, max-image-preview), canonical + hreflang ro, Open Graph (Facebook/WhatsApp) și Twitter Card cu imagine, favicon, preconnect pentru imagini, date structurate JSON-LD (WebSite + ClothingStore + lista celor 8 categorii), `robots.txt` și `sitemap.xml` pentru domeniul live. La client se schimbă domeniul din canonical/sitemap cu domeniul lui și se adaugă site-ul în Google Search Console.
@@ -85,3 +87,7 @@ Checkout-ul din coș este complet, pe secțiuni, ca într-un magazin online real
 6. **Observații comandă**, acceptare termeni/retur/GDPR și newsletter opțional.
 
 Validări: telefon românesc, cod poștal 6 cifre pentru România, CUI valid pentru firmă. Datele completate nu se pierd la schimbarea cantității/cuponului/livrării; clientul logat are datele precompletate, iar după comandă profilul de checkout se salvează pe cont. Comanda din admin arată contactul, adresa completă, metoda de livrare, facturarea cu CUI/Reg. Com./IBAN, plata și observațiile; exportul CSV de comenzi conține toate aceste câmpuri separat.
+
+
+## Variante de culoare (actualizat)
+Fiecare variantă arată același produs în culoarea respectivă (pozele produsului recolorate puternic: roșul e roșu, negrul e negru), nu poze cu alte produse. Din admin clientul poate înlocui cu pozele exacte pe fiecare culoare.
