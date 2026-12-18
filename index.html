@@ -2262,4 +2262,10 @@ const _a8=setInterval(()=>{
 },1000);
 function setReturnStatus(i,s){const r=lsGet('cj_returns',[]);r[i].status=s;localStorage.setItem('cj_returns',JSON.stringify(r));toast('Retur: '+s)}
 </script>
+<script>
+setInterval(()=>{const d=document.getElementById('mobileDrawer');if(!d||document.getElementById('mobileAdminBtn'))return;
+ const ab=document.getElementById('adminOnlyBtn');if(!ab||ab.style.display==='none')return;
+ const panel=d.querySelector('.drawer-panel')||d;const b=document.createElement('button');b.id='mobileAdminBtn';b.className='btn';b.textContent='Admin';
+ b.style.cssText='width:calc(100% - 32px);margin:16px';b.onclick=()=>{closeMobileMenu();openAdmin()};panel.appendChild(b)},1200);
+</script>
 </body></html>
