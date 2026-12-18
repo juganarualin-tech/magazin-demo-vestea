@@ -162,3 +162,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Eliminată caseta „Eleganță pentru fiecare zi” de pe homepage (desktop, mobil, tabletă). Banner cookie mai îngust/subtil pe mobil.
 - Header: Favorite (cu număr) în loc de Categorii. Coșul se închide la click pe partea din stânga (fundal).
 - Filtre: butoane mai frumoase, crem închis în loc de maro peste tot; meniul de filtre din stânga nu mai e lipit, rămâne în urmă la derulare (headerul rămâne sus).
+- Audit complet 80 produse (poze vs titluri/culori/gen): corectate 15 (ex. sacou bleumarin nu negru, rucsac negru nu gri, pantaloni negri bărbați, set sport galben, bluză oversize, geacă roz fetițe, culori turcoaz/cărămiziu/gri închis) și poza tricoului alb premium înlocuită (avea text nepotrivit).
