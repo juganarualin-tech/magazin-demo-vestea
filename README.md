@@ -146,3 +146,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Bannerul „Eleganță pentru toată familia” deschis la culoare (cream/auriu), mai atractiv.
 - Ordine categorii: Tricouri, Rochii, Bluze & Cămăși, apoi celelalte (meniu, mobil, filtre).
 - Panoul din stânga la Cont client: fundal crem mai închis în loc de maro, text închis.
+- Butoanele Login/Înregistrare și „Intră în cont” mai mici, centrate.
