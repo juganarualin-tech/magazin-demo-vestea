@@ -150,3 +150,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Caseta Blog compactă (~118px), aliniată jos cu bannerul de alături.
 - Banner Tricouri: băiatul centrat în poză, fără spațiu mare gol în stânga.
 - Banner Ținute: 3 fete cu ținute complete diferite (roz, verde salvie, bej). Săgeată carousel SVG mai mare, centrată.
+- Articolul blog despre rochia elegantă: poză nouă, altă femeie în rochie lungă șampanie-aurie.
