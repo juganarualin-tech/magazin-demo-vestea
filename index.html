@@ -1103,7 +1103,7 @@ html{scroll-behavior:auto!important}
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consimțământ cookie-uri"><p><b>Cookie-uri și date locale.</b> Folosim stocare locală pentru coș, favorite și contul demo, ca magazinul să funcționeze. Detalii în <a href="cookie.html">Politica de cookie-uri</a>.</p><div class="cookie-actions"><button class="btn" onclick="cookieChoice('refuzat')">Refuz</button><button class="btn gold" onclick="cookieChoice('acceptat')">Accept</button></div></div>
 <button class="back-top" aria-label="Înapoi sus" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<div class="drawer" id="cartDrawer"><div class="panel"><div class="row"><h2>Coșul tău</h2><button class="btn" onclick="closeAll()">Închide</button></div><div id="cartItems"></div><div id="checkout"></div></div></div>
+<div class="drawer" id="cartDrawer" onclick="if(event.target===this)closeAll()"><div class="panel"><div class="row"><h2>Coșul tău</h2><button class="btn" onclick="closeAll()">Închide</button></div><div id="cartItems"></div><div id="checkout"></div></div></div>
 <div class="modal" id="adminModal"><div class="box" id="adminBox"></div></div>
 <div class="toast" id="toast"></div>
 
