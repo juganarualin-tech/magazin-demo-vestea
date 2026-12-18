@@ -813,7 +813,7 @@ footer{padding-left:max(5%,calc((100vw - 1570px)/2 + 50px))!important;padding-ri
 <div class="month-banner">
 <div class="month-head"><div><span class="month-tag">⭐ Selecția lunii</span><h2>Produsele lunii</h2>
 <p>Patru piese noi, alese pentru sezon: poze reale, culori frumoase și mărimi pentru toată lumea. Stoc limitat în demo — adaugă-le în coș și testează checkout-ul.</p></div>
-<button class="btn gold" onclick="scrollToId('produse')">Vezi tot catalogul</button></div>
+<button class="btn gold" onclick="setCat('Produsele lunii')">Vezi categoria Produsele lunii →</button></div>
 <div class="month-grid" id="monthGrid"></div>
 </div></section>
 
@@ -1024,15 +1024,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function save(){localStorage.setItem('cj_products',JSON.stringify(products));localStorage.setItem('cj_orders',JSON.stringify(orders));localStorage.setItem('cj_cart',JSON.stringify(cart))}
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function showHomePage(){const h=$('homePage'),pp=$('productPage');if(h)h.hidden=false;if(pp)pp.hidden=true;document.body.dataset.page='home';document.title='VESTEA | Magazin online de haine elegante – creat de Alin J'}
-const CAT_SLUGS={'Rochii':'rochii','Bluze & Cămăși':'bluze-camasi','Tricouri':'tricouri','Pantaloni & Jeans':'pantaloni-jeans','Geci & Paltoane':'geci-paltoane','Ținute & Seturi':'tinute-seturi','Sacouri & Blazere':'sacouri-blazere','Accesorii elegante':'accesorii-elegante'};
+const CAT_SLUGS={'Rochii':'rochii','Bluze & Cămăși':'bluze-camasi','Tricouri':'tricouri','Pantaloni & Jeans':'pantaloni-jeans','Geci & Paltoane':'geci-paltoane','Ținute & Seturi':'tinute-seturi','Sacouri & Blazere':'sacouri-blazere','Accesorii elegante':'accesorii-elegante','Produsele lunii':'produsele-lunii'};
 const GEN_SLUGS={'Damă':'dama','Bărbați':'barbati','Copii':'copii'};
 function catRoute(){const c=activeCat==='Toate'?'toate':(CAT_SLUGS[activeCat]||'toate');return '#categorie/'+c+(activeGen!=='Toate'?'?gen='+GEN_SLUGS[activeGen]:'')}
 function setPage(page){const h=$('homePage'),pp=$('productPage');if(h)h.hidden=false;if(pp)pp.hidden=true;document.body.dataset.page=page}
 function updateCatalogHead(){const t=$('catalogTitle'),e=$('catalogEyebrow'),sub=$('catalogSubtitle'),cr=$('catalogCrumb');if(!t)return;
  const title=activeCat!=='Toate'?activeCat:(activeGen!=='Toate'?activeGen:'Produse');
  t.textContent=title;
- e.textContent=activeCat!=='Toate'?'Categorie'+(activeGen!=='Toate'?' • '+activeGen:''):(activeGen!=='Toate'?'Colecție':'Catalog');
- sub.textContent=activeCat!=='Toate'||activeGen!=='Toate'?'Produsele din '+(activeGen!=='Toate'?activeGen+' • ':'')+title+', cu filtre după culoare, mărime și preț. Apasă pe un produs ca să-l vezi în pagina lui.':'Toate produsele magazinului, pentru Damă, Bărbați și Copii — apasă pe un produs ca să-l vezi în pagina lui.';
+ e.textContent=activeCat==='Produsele lunii'?'⭐ Categorie specială • Selecția lunii':activeCat!=='Toate'?'Categorie'+(activeGen!=='Toate'?' • '+activeGen:''):(activeGen!=='Toate'?'Colecție':'Catalog');
+ sub.textContent=activeCat==='Produsele lunii'?'Cele patru piese alese pentru sezon, în categoria lor specială. Apasă pe un produs ca să-l vezi în pagina lui.':activeCat!=='Toate'||activeGen!=='Toate'?'Produsele din '+(activeGen!=='Toate'?activeGen+' • ':'')+title+', cu filtre după culoare, mărime și preț. Apasă pe un produs ca să-l vezi în pagina lui.':'Toate produsele magazinului, pentru Damă, Bărbați și Copii — apasă pe un produs ca să-l vezi în pagina lui.';
  if(cr)cr.innerHTML=`<button onclick="goHome()">Acasă</button><span>›</span>`+(activeGen!=='Toate'?`<button onclick="setGen('${esc(activeGen)}')">${esc(activeGen)}</button><span>›</span>`:'')+`<span>${esc(title)}</span>`;
  document.title=title+' | VESTEA — creat de Alin J'}
 function openCatalogPage(replace){setPage('categorie');updateCatalogHead();
@@ -1117,8 +1117,8 @@ function closeTopCats(){const panel=$('topCatsPanel'),btn=$('topCatsBtn');if(pan
 function chooseTopCat(c,g){closeTopCats();setCat(c,g)}
 document.addEventListener('click',e=>{const panel=$('topCatsPanel');if(panel&&!panel.hidden&&!e.target.closest('.top-cats-wrap'))closeTopCats()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTopCats()});
-function setCat(c,g){const inF=fromFilters();if(g)activeGen=g;if(c&&c!=='Toate'&&activeGen!=='Toate'&&!products.some(p=>productGen(p)===activeGen&&p.cat===c))activeGen='Toate';activeCat=c||'Toate';initFilters();render();if(window.innerWidth<=640)$('filtersSidebar').classList.remove('open');openCatalogPage(inF)}
-function filtered(){let list=products.filter(p=>(activeGen==='Toate'||productGen(p)===activeGen)&&(activeCat==='Toate'||p.cat===activeCat)&&(!$('color').value||productVariants(p).some(v=>v.color===$('color').value))&&(!$('size').value||p.sizes.includes($('size').value))&&(! $('q').value||(p.name+' '+productGen(p)+' '+p.cat+' '+p.desc).toLowerCase().includes($('q').value.toLowerCase())));
+function setCat(c,g){const inF=fromFilters();if(c==='Produsele lunii')activeGen='Toate';else if(g)activeGen=g;if(c&&c!=='Toate'&&activeGen!=='Toate'&&!products.some(p=>productGen(p)===activeGen&&p.cat===c))activeGen='Toate';activeCat=c||'Toate';initFilters();render();if(window.innerWidth<=640)$('filtersSidebar').classList.remove('open');openCatalogPage(inF)}
+function filtered(){let list=products.filter(p=>(activeGen==='Toate'||productGen(p)===activeGen)&&(activeCat==='Toate'||(activeCat==='Produsele lunii'?p.badge==='Produsul lunii':p.cat===activeCat))&&(!$('color').value||productVariants(p).some(v=>v.color===$('color').value))&&(!$('size').value||p.sizes.includes($('size').value))&&(! $('q').value||(p.name+' '+productGen(p)+' '+p.cat+' '+p.desc).toLowerCase().includes($('q').value.toLowerCase())));
  if($('sort').value==='asc')list.sort((a,b)=>a.price-b.price); if($('sort').value==='desc')list.sort((a,b)=>b.price-a.price); if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ro')); return list}
 function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0}
 function carouselCard(p){const d=discount(p);const vi=variantIndexFor(p),v=productVariants(p)[vi];return `<article class="card" data-product-card="${p.id}"><div class="imgwrap">${d?`<span class="badge">-${d}%</span>`:(p.badge?`<span class="badge">${esc(p.badge)}</span>`:'')}<img data-card-img loading="lazy" style="filter:${variantFilter(v)}" title="Vezi pagina produsului" onclick="openDetail(${p.id})" src="${esc(variantImgs(v)[0])}" alt="${esc(p.name)} — ${esc(v.color)}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80'"><span class="photo-count">📷 ${variantImgs(v).length} poze</span>${favBtn(p)}</div>
