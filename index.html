@@ -971,6 +971,7 @@ body.dark .blog-card{background:#241d16!important;border-color:#57452e!important
 body.dark .card .desc,body.dark .desc{color:#fff!important}body.dark .rating{color:#f1e6cf!important}
 .newsletter{max-width:880px!important;margin-left:auto!important;margin-right:3.2%!important;padding:18px 22px!important}
 @media(max-width:760px){.newsletter{margin-right:14px!important}}
+#cartCount{background:#c0392b;color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;font-weight:800;padding:0 5px;margin-left:2px}#cartCount[hidden]{display:none!important}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1444,7 +1445,7 @@ function render(){const list=filtered();$('count').textContent=list.length+' pro
  <div class="sizes">${p.sizes.map(s=>`<span class="size">${esc(s)}</span>`).join('')}</div>
  <div class="row"><div><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><span class="muted">Stoc ${p.stock}</span></div>
  <div class="row"><button class="btn" onclick="openDetail(${p.id})">Vezi produsul</button><button class="btn primary" onclick="addCart(${p.id})">Adaugă în coș</button></div></div></article>`}).join(''):'<p class="muted">Niciun produs găsit. Schimbă filtrele.</p>';
- $('cartCount').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+ const cc=cart.reduce((a,i)=>a+i.qty,0);const ce=$('cartCount');ce.textContent=cc;ce.hidden=cc===0}
 let detailImgs=[],detailImgIdx=0,detailProductId=null,detailVariantIdx=0,detailSize='',detailQty=1;
 const PRODUCT_ICONS={
 truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h3.4L21 13.6V16h-7"/><path d="M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M9 17h6.5M3 17h2M19.5 17H21"/></svg>',
