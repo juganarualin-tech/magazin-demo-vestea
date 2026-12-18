@@ -1245,7 +1245,7 @@ function openArticle(id){const route='#articol/'+id.replace(/^articol-/,'');if(l
 function renderArticlePage(id){const card=document.getElementById(id);if(!card)return;
  const img=card.querySelector('img'),title=card.querySelector('h3').textContent,meta=card.querySelector('.blog-meta').innerHTML,intro=card.querySelector('.blog-body>p').textContent,full=card.querySelector('.blog-full').innerHTML;
  const cat=ARTICLE_CATS[id]||'Toate';const extra=(ARTICLE_EXTRA[id]||[]).map(t=>'<p>'+t+'</p>').join('');
- const gallery=products.filter(p=>p.cat===cat).slice(0,3).map(p=>`<figure class="article-photo" onclick="openProduct(${p.id})" title="Vezi produsul"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)} • ${money(p.price)}</figcaption></figure>`).join('');
+ const gallery=products.filter(p=>p.cat===cat).slice(0,3).map(p=>`<figure class="article-photo" onclick="location.hash='produs/'+${p.id}" title="Vezi produsul"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)} • ${money(p.price)}</figcaption></figure>`).join('');
  const others=[...document.querySelectorAll('.blog-card')].filter(c=>c.id!==id).map(c=>`<button type="button" class="article-other" onclick="openArticle('${c.id}')"><img src="${c.querySelector('img').src}" alt="" loading="lazy"><span>${c.querySelector('h3').textContent}</span></button>`).join('');
  $('homePage').hidden=true;$('productPage').hidden=true;$('articlePage').hidden=false;document.body.dataset.page='articol';
  $('articlePageContent').innerHTML=`<button class="btn catalog-back" onclick="scrollToId('blog')" style="display:inline-flex">← Înapoi la Blog</button>
