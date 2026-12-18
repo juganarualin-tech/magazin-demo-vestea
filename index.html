@@ -1008,6 +1008,7 @@ body.admin-page .admin-nav button{text-align:center!important;justify-content:ce
 .chart-row{color:#344054}.chart-row b,.chart-col b{color:#101828}
 body.admin-page #exitPopup{display:none!important}
 body.admin-page #adminBox{max-width:1680px!important;width:96%!important}
+.pick-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.pick-chips .chip.active{background:#175cd3!important;color:#fff!important;border-color:#175cd3!important}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -2167,5 +2168,22 @@ const _enhInt=setInterval(()=>{const nav=document.querySelector('.admin-nav');co
   <label>Cheie API plată<input id="intPaymentKey" value="${esc(d.intPaymentKey||'')}" placeholder="Cheia primită de la procesator"></label>
   <button class="btn primary">Salvează integrările</button></form>`;
   box.appendChild(sec)}},900);
+</script>
+<script>
+const _chipInt=setInterval(()=>{const pc=document.getElementById('pColor');if(!pc||document.getElementById('colorChips'))return;
+ const colors=[...new Set(products.map(p=>p.color))].sort();
+ const cc=document.createElement('div');cc.id='colorChips';cc.className='pick-chips';
+ cc.innerHTML=colors.map(c=>`<button type="button" class="chip" onclick="document.getElementById('pColor').value='${c.replace(/'/g,"\\'")}';markPickChips()">${c}</button>`).join('');
+ pc.after(cc);
+ const ps=document.getElementById('pSizes');
+ const sizes=['XS','S','M','L','XL','XXL','36','37','38','39','40','41','42','43','44','45'];
+ const sc=document.createElement('div');sc.id='sizeChips';sc.className='pick-chips';
+ sc.innerHTML=sizes.map(x=>`<button type="button" class="chip" onclick="toggleSizePick('${x}')">${x}</button>`).join('');
+ ps.after(sc);markPickChips()},900);
+function toggleSizePick(x){const ps=document.getElementById('pSizes');let a=ps.value.split(',').map(v=>v.trim()).filter(Boolean);
+ a=a.includes(x)?a.filter(v=>v!==x):[...a,x];ps.value=a.join(',');markPickChips()}
+function markPickChips(){const c=document.getElementById('pColor')?.value;document.querySelectorAll('#colorChips .chip').forEach(b=>b.classList.toggle('active',b.textContent===c));
+ const a=(document.getElementById('pSizes')?.value||'').split(',').map(v=>v.trim());
+ document.querySelectorAll('#sizeChips .chip').forEach(b=>b.classList.toggle('active',a.includes(b.textContent)))}
 </script>
 </body></html>
