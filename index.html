@@ -2024,7 +2024,7 @@ function enhanceAdmin(){const box=$('adminBox');if(!box||box.querySelector('#adm
  <p class="muted">În demo datele (produse, stocuri, clienți, comenzi, cupoane) se salvează local în browser; la clientul real se leagă baza lui de date pe server, cu aceleași secțiuni de admin.</p></section>`);
  renderStockTable();renderCustomersAdmin();renderCouponsAdmin()}
 const _renderAdminFull=renderAdmin;
-renderAdmin=function(){_renderAdminFull();if(adminLogged)enhanceAdmin()};
+renderAdmin=function(){_renderAdminFull();if(adminLogged){enhanceAdmin();adminGo('adminDashboard')}};
 
 
 initFilters();render();initPromo();renderFavorites();handleRoute();
