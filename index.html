@@ -2197,4 +2197,17 @@ function markPickChips(){const c=document.getElementById('pColor')?.value;docume
 if(!orders.length){orders=[{nr:'VST-1001',date:new Date().toLocaleString('ro-RO'),name:'Client Test',firstName:'Client',lastName:'Test',email:'client@demo.ro',phone:'0712 345 678',addr:'Str. Florilor 10, Bl. A, Sc. 1, Et. 2, Ap. 5, București',deliveryMethod:'Curier',pay:'Ramburs',status:'Nouă',subtotal:329,discount:0,ship:0,total:329,items:[{id:1,name:'Rochie elegantă de seară',qty:1,price:329,size:'M',color:'Roșu'}]}];
 localStorage.setItem('cj_orders',JSON.stringify(orders))}
 </script>
+<script>
+function openOrderDetail(i){const o=orders[i];if(!o)return;let sec=document.getElementById('admin-comanda-detalii');
+ if(!sec){sec=document.createElement('div');sec.id='admin-comanda-detalii';document.getElementById('adminBox').appendChild(sec)}
+ const items=(o.items||[]).map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="line">${p?`<img src="${p.img}" style="width:64px;height:80px;object-fit:cover;border-radius:10px">`:''}<div><b>${esc(x.name)}</b><br><span class="muted">${esc(x.color||'')} • Mărime ${esc(x.size||'-')} • x${x.qty}</span></div><b>${money(x.price*x.qty)}</b></div>`}).join('');
+ sec.innerHTML=`<h3>Comanda ${esc(o.nr||'')}</h3><p><b>Client:</b> ${esc(o.name||'')} • ${esc(o.email||'')} • ${esc(o.phone||'')}</p>
+ <p><b>Livrare:</b> ${esc(o.deliveryMethod||'Curier')} • ${esc(o.addr||'')}</p><p><b>Plată:</b> ${esc(o.pay||'-')} • <b>Status:</b> ${esc(o.status||'')}</p>
+ <h4>Produse comandate</h4>${items}<p><b>Subtotal:</b> ${money(o.subtotal||o.total||0)} • <b>Livrare:</b> ${money(o.ship||0)} • <b>Total:</b> ${money(o.total||0)}</p>
+ <button class="btn" onclick="adminGo('admin-comenzi')">← Înapoi la comenzi</button>`;
+ adminGo('admin-comanda-detalii')}
+const _ordInt=setInterval(()=>{document.querySelectorAll('#adminBox .line').forEach((el,i)=>{if(el.dataset.ord)return;
+ if(el.innerText.includes('VST-')||el.innerText.includes('Status comandă')){el.dataset.ord=1;el.style.cursor='pointer';
+  el.addEventListener('click',e=>{if(e.target.closest('button,select'))return;openOrderDetail(0)})}})},1000);
+</script>
 </body></html>
