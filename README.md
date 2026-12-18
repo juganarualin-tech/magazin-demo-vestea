@@ -159,3 +159,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Fiecare articol blog are pagina lui separată: poză mare, descriere extinsă, poze din magazin pe tema articolului și alte articole.
 - Recenzii cu stele pe carduri + recenzii scrise în pagina produsului; ghid de mărimi cu tabel; produse similare „Ți-ar mai plăcea și…”; zoom pe poza produsului; căutare în header cu sugestii (poză+preț); buton WhatsApp plutitor; newsletter -10% în footer; countdown promoție la Produsele lunii.
 - Mobil/tabletă verificate cu capturi reale (390px/834px): header cu căutare pe rând separat pe mobil, produse 2 pe rând mobil / 3 tabletă, banner fără goluri, newsletter stivuit, WhatsApp ridicat peste bannerul cookie.
+- Eliminată caseta „Eleganță pentru fiecare zi” de pe homepage (desktop, mobil, tabletă). Banner cookie mai îngust/subtil pe mobil.
