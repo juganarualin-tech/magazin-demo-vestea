@@ -175,3 +175,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Adăugate: Văzute recent, badge Stoc limitat, livrare estimată pe produs, căutare cu voce, popup -10% la ieșire, mod întunecat.
 - Buton coș cu pictogramă coș de cumpărături (SVG), mai mare pe mobil.
 - Buton WhatsApp pe numărul real al lui Alin: 0766 375 680.
+- Toate emoji-urile înlocuite cu pictograme SVG aurii, inclusiv în admin.
