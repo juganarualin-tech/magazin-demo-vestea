@@ -143,3 +143,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Aranjare mobil + tabletă: meniu categorii derulabil orizontal, banner încadrat, beneficii 2x2, categorii 2 pe rând pe telefon / 4 pe tabletă, produse 2 pe rând pe telefon / 3 pe tabletă, blog și footer adaptate, fără derulare laterală.
 - Admin: utilizator alin_samson (parola și-o alege la prima autentificare). Cont demo pentru clienți: vestea_demo / vestea_demo.
 - Casetă Blog clicabilă sub meniul Categorii (umple golul), deschide pagina Blog cu toate articolele. Săgeți carousel mai mari, buton rotund modern, centrate.
+- Bannerul „Eleganță pentru toată familia” deschis la culoare (cream/auriu), mai atractiv.
