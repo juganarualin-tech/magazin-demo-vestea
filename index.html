@@ -993,6 +993,7 @@ body.admin-page #adminBox:has(.admin-login){padding-left:24px!important;max-widt
 .chart-track i{display:block;height:100%;background:linear-gradient(90deg,#c2a15c,#8a6a2f);border-radius:999px}
 .chart-track.gold i{background:linear-gradient(90deg,#2b2118,#6b4e2e)}
 @media(max-width:800px){.admin-charts{grid-template-columns:1fr}}
+body.admin-page .admin-nav button{text-align:center!important;justify-content:center!important}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -2105,5 +2106,26 @@ const _rpp=renderProductPage;renderProductPage=function(id,vi,st){_rpp(id,vi,st)
 document.addEventListener('mouseleave',e=>{if(e.clientY>8)return;try{if(sessionStorage.getItem('cj_exit'))return;sessionStorage.setItem('cj_exit','1')}catch(_){}document.getElementById('exitPopup').classList.add('open')});
 document.getElementById('exitPopup').addEventListener('click',e=>{if(e.target.id==='exitPopup')e.target.classList.remove('open')});
 setTimeout(()=>{renderRecent();markLowStock()},600);
+</script>
+<script>
+function blogArticles(){try{const s=JSON.parse(localStorage.getItem('cj_blog_articles'));if(Array.isArray(s))return s}catch(e){}
+ const arts=[...document.querySelectorAll('.blog-grid .blog-card')].map((c,i)=>({id:'articol-'+i,title:c.querySelector('h3')?.innerText||'',desc:c.querySelector('p')?.innerText||'',img:c.querySelector('img')?.src||'',cat:c.querySelector('.blog-meta')?.innerText||'Blog'}));
+ localStorage.setItem('cj_blog_articles',JSON.stringify(arts));return arts}
+function saveBlogArticles(a){localStorage.setItem('cj_blog_articles',JSON.stringify(a));renderBlogCards();renderBlogAdminList()}
+function renderBlogCards(){const g=document.querySelector('.blog-grid');if(!g)return;const a=blogArticles();
+ g.innerHTML=a.map(x=>`<article class="blog-card" id="${x.id}"><img src="${x.img}" alt="${esc(x.title)}" loading="lazy"><div class="blog-body"><div class="blog-meta">${esc(x.cat)}</div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="blog-actions"><button class="btn" onclick="openArticle('${x.id}')">Citește articolul complet</button></div></div></article>`).join('')}
+function renderBlogAdminList(){const el=document.getElementById('blogAdminList');if(!el)return;
+ el.innerHTML=blogArticles().map((x,i)=>`<div class="line"><div><b>${esc(x.title)}</b><br><span class="muted">${esc(x.desc)}</span></div><span><button class="btn" onclick="editBlogArticle(${i})">Editează</button> <button class="btn" onclick="deleteBlogArticle(${i})">Șterge</button></span></div>`).join('')||'<p class="muted">Niciun articol.</p>'}
+function editBlogArticle(i){const x=blogArticles()[i];if(!x)return;document.getElementById('baIdx').value=i;document.getElementById('baTitle').value=x.title;document.getElementById('baCat').value=x.cat;document.getElementById('baDesc').value=x.desc;document.getElementById('baImg').value=x.img.startsWith('data:')?'':x.img}
+function deleteBlogArticle(i){if(!confirm('Ștergi articolul?'))return;const a=blogArticles();a.splice(i,1);saveBlogArticles(a);toast('Articol șters')}
+function saveBlogArticle(e){e.preventDefault();const a=blogArticles();const idx=document.getElementById('baIdx').value;
+ const x={id:idx!==''?a[idx].id:'articol-'+Date.now(),title:document.getElementById('baTitle').value.trim(),cat:document.getElementById('baCat').value.trim()||'Blog',desc:document.getElementById('baDesc').value.trim(),img:document.getElementById('baImg').value.trim()||(idx!==''?a[idx].img:'')};
+ if(idx!=='')a[idx]=x;else a.unshift(x);saveBlogArticles(a);e.target.reset();document.getElementById('baIdx').value='';toast('Articol salvat')}
+const _enhanceBlog=setInterval(()=>{const nav=document.querySelector('.admin-nav');const box=document.getElementById('adminBox');
+ if(nav&&box&&!document.getElementById('admin-blog')){
+  const b=document.createElement('button');b.className='btn';b.textContent='Blog';b.onclick=()=>adminGo('admin-blog');nav.appendChild(b);
+  const sec=document.createElement('div');sec.id='admin-blog';sec.innerHTML=`<h3>Blog — articole</h3><form onsubmit="saveBlogArticle(event)"><input type="hidden" id="baIdx"><label>Titlu articol<input id="baTitle" required></label><label>Categorie<input id="baCat" placeholder="Ex: Rochii elegante"></label><label>Descriere<textarea id="baDesc" required></textarea></label><label>Poză (link)<input id="baImg" placeholder="https://..."></label><button class="btn primary">Salvează articolul</button></form><div id="blogAdminList"></div>`;
+  box.appendChild(sec);renderBlogAdminList();adminGo('adminDashboard')}},800);
+document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('cj_blog_articles'))renderBlogCards()});
 </script>
 </body></html>
