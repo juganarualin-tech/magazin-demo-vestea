@@ -156,3 +156,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Pictograma Retur refăcută: săgeată de returnare curată, lizibilă.
 - Inversate pozițiile: Tricou alb casual premium în locul Ținutei chic cu pantaloni dungați în carusel.
 - Footer: eliminat Card/ramburs; Livrare + Retur pe un rând, Plată sigură pe toată lățimea dedesubt.
+- Fiecare articol blog are pagina lui separată: poză mare, descriere extinsă, poze din magazin pe tema articolului și alte articole.
