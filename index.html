@@ -881,6 +881,33 @@ html{scroll-behavior:auto!important}
 .promo-countdown{margin-top:12px;display:inline-block;background:#2b2118;color:#f7e8cf;padding:9px 16px;border-radius:999px;font-weight:700}
 .promo-countdown b{color:#f0cd82;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.reviews-grid{grid-template-columns:1fr}.header-search{flex:1 1 100%;order:3}}
+/* === Mobil/tabletă aranjat frumos (18.12.2026) === */
+@media(max-width:1100px){
+ .home-top .promo-carousel{height:auto}
+ .home-top .promo-slide{grid-template-columns:1fr;height:auto;min-height:0;max-height:none}
+ .home-top .promo-slide .promo-img-link{height:300px;order:-1;display:block}
+ .home-top .promo-slide img{height:300px!important;min-height:300px;max-height:300px;width:100%;object-fit:cover;object-position:center 18%}
+ .promo-copy{padding:24px 26px 30px}
+}
+@media(max-width:700px){
+ header{gap:10px;padding:12px 14px;flex-wrap:wrap!important}
+ .logo-by{display:none!important}
+ .logo-header{flex:0 1 auto;min-width:0}
+ header nav{margin-left:auto}
+ .header-search{flex:1 1 100%;order:10}
+ .home-top .promo-slide img{height:235px!important;min-height:235px;max-height:235px}
+ .home-top .promo-slide .promo-img-link{height:235px}
+ .grid,.catalog-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .card .name{font-size:15px}
+ .card .body{padding:12px}
+ .card .row .btn{padding:8px 10px;font-size:13.5px}
+ .rating{font-size:12px}
+ .whatsapp-btn{bottom:104px;width:52px;height:52px}
+ .newsletter{flex-direction:column;align-items:stretch;margin:24px 14px 0;padding:20px}
+ .newsletter form{flex-direction:column}
+ .newsletter input{min-width:0;width:100%}
+ .newsletter .btn{width:100%}
+}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
