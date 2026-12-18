@@ -1563,7 +1563,7 @@ function checkoutFormHTML(){const counties='Alba,Arad,Argeș,Bacău,Bihor,Bistri
  <label><span>Cod poștal *</span><input required id="coPostal" autocomplete="postal-code" inputmode="numeric" placeholder="Ex: 010101" value="${coVal('postal')}"></label>
  <label><span>Stradă *</span><input required id="coStreet" autocomplete="street-address" placeholder="Ex: Strada Florilor" value="${coVal('street')}"></label>
  <label><span>Număr *</span><input required id="coNumber" placeholder="Ex: 12A" value="${coVal('number')}"></label>
- <label class="full"><span>Bloc, scară, etaj, apartament</span><input id="coBuilding" placeholder="Ex: Bloc A2, scara 1, etaj 3, ap. 14" value="${coVal('building')}"></label>
+ <label class="full"><span>Bloc, scară, etaj, apartament *</span><input id="coBuilding" required placeholder="Ex: Bloc A2, scara 1, etaj 3, ap. 14" value="${coVal('building')}"></label>
  <label class="full"><span>Reper pentru curier</span><input id="coLandmark" placeholder="Ex: lângă farmacie / sunați la sosire" value="${coVal('landmark')}"></label></div></section>
  <section class="checkout-section"><h3>3. Facturare</h3><p class="section-note">Alege dacă factura se emite pe persoană fizică sau pe firmă.</p>
  <div class="choice-grid">
@@ -1618,6 +1618,7 @@ function placeOrder(e){e.preventDefault();captureCheckoutState();const total=car
   if(!validCui(st.cui))return err('CUI / CIF nu pare valid. Verifică numărul, ex: RO123456789.');
   if(!String(st.regCom||'').trim())return err('Completează numărul de la Registrul Comerțului.')}
  if(!st.billingSame&&st.country==='România'&&!/^\d{6}$/.test(String(st.billPostal||'').trim()))return err('Codul poștal de facturare trebuie să aibă 6 cifre.');
+ if(!String(st.building||'').trim())return err('Completează blocul, scara, etajul și apartamentul.');
  if(!st.terms)return err('Bifează acceptarea termenilor și condițiilor.');
  const deliveryAddress={country:st.country,county:st.county,city:st.city,street:st.street,number:st.number,building:st.building||'',postal:st.postal,landmark:st.landmark||''};
  const billingAddress=st.billingSame?{...deliveryAddress}:{country:st.country,county:st.billCounty,city:st.billCity,street:st.billStreet,number:st.billNumber,building:'',postal:st.billPostal};
