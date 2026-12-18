@@ -754,6 +754,9 @@ footer{padding-left:max(5%,calc((100vw - 1570px)/2 + 50px))!important;padding-ri
 .blog-cta p{margin:0;color:#f0e2cc;font-size:16.5px;line-height:1.55;max-width:760px}
 .blog-cta-btn{flex:0 0 auto;font-size:17px;padding:15px 28px;border-radius:999px}
 @media(max-width:760px){.blog-cta{margin:4px 14px 24px;flex-direction:column;align-items:flex-start;padding:26px 24px}.blog-cta h2{font-size:27px}}
+
+/* === Paginile se deschid direct sus, fără derulare animată (18.12.2026) === */
+html{scroll-behavior:auto!important}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1059,12 +1062,12 @@ function openCatalogPage(replace){setPage('categorie');updateCatalogHead();
  if(location.hash!==route){if(replace)history.replaceState(null,'',route);else history.pushState(null,'',route)}
  if(!replace)window.scrollTo({top:0,behavior:'auto'})}
 function fromFilters(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.filters-sidebar'))}
-function goHome(section){if(section){scrollToId(section);return}showHomePage();history.pushState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(section){if(section){scrollToId(section);return}showHomePage();history.pushState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'auto'})}
 const PAGE_IDS=['produse','cont','favorite','blog'];
 const PAGE_TITLES={produse:'Produse',cont:'Contul meu',favorite:'Produse favorite',blog:'Blog'};
 function scrollToId(id){if(id==='produse'){activeCat='Toate';activeGen='Toate';initFilters();render()}if(PAGE_IDS.includes(id)){if(location.hash==='#'+id){showPage(id)}else location.hash='#'+id;return}
  const pp=$('productPage');if(pp&&!pp.hidden){showHomePage()}
- const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+ const el=$(id);if(el)el.scrollIntoView({behavior:'auto'})}
 function showPage(id){setPage(id);document.title=(PAGE_TITLES[id]||'VESTEA')+' | VESTEA — creat de Alin J';
  if(id==='produse')updateCatalogHead();
  window.scrollTo({top:0,behavior:'auto'})}

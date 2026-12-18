@@ -137,3 +137,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - „- creat de Alin J” din logo e centrat vertical pe mijlocul textului VESTEA, puțin mai sus decât înainte.
 - Casetă „Sfaturi de stil, pe blog” după Produsele lunii, cu buton spre pagina separată Blog cu toate cele 6 articole.
 - Iconița Retur din footer e nouă: două săgeți circulare.
+- Paginile se deschid direct sus după click, fără derulare animată de jos în sus.
