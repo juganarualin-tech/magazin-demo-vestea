@@ -164,3 +164,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Filtre: butoane mai frumoase, crem închis în loc de maro peste tot; meniul de filtre din stânga nu mai e lipit, rămâne în urmă la derulare (headerul rămâne sus).
 - Audit complet 80 produse (poze vs titluri/culori/gen): corectate 15 (ex. sacou bleumarin nu negru, rucsac negru nu gri, pantaloni negri bărbați, set sport galben, bluză oversize, geacă roz fetițe, culori turcoaz/cărămiziu/gri închis) și poza tricoului alb premium înlocuită (avea text nepotrivit).
 - Admin testat complet (login, produse adăugare/editare/ștergere/căutare, comenzi+status, clienți, stocuri +/-, cupoane, setări, CSV import/export): reparat stocul după comandă (sări de la 6 la 15 la rochiile cu variante).
+- Eliminată poza mare rămasă pe homepage după caseta „Eleganță pentru fiecare zi”.
