@@ -714,6 +714,12 @@ header nav .btn:last-child:hover{background:#b7794c;border-color:#b7794c}
 body[data-page="home"] #produse .filters-sidebar,body:not([data-page]) #produse .filters-sidebar,
 body[data-page="home"] #produse .filters-toggle,body:not([data-page]) #produse .filters-toggle{display:none!important}
 body[data-page="home"] #produse .catalog-layout,body:not([data-page]) #produse .catalog-layout{grid-template-columns:minmax(0,1fr)}
+
+/* === Site puțin mai lat, până la liniile roșii (18.12.2026) === */
+main{max-width:1640px}
+header{padding-left:max(3.2%,calc((100vw - 1640px)/2 + 52px));padding-right:max(3.2%,calc((100vw - 1640px)/2 + 52px))}
+footer{padding-left:max(5%,calc((100vw - 1640px)/2 + 52px))!important;padding-right:max(5%,calc((100vw - 1640px)/2 + 52px))!important}
+.footer-grid,.footer-bottom{max-width:1536px}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>

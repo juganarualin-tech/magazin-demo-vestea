@@ -128,3 +128,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Secțiunea „Produsele lunii” are fundal crem mai închis (nu maro), cu text închis la culoare.
 - Titlul secțiunii de cont: „Comenzi mai repede, în contul tău”.
 - Pe homepage, la mijlocul paginii (catalogul), nu mai apar categoriile și filtrele din stânga — produsele ocupă toată lățimea. Filtrele rămân pe paginile de categorie și Produse.
+- Site-ul e puțin mai lat pe desktop (conținut ~1536px, până la liniile roșii ale lui Samson), header și footer aliniate.
