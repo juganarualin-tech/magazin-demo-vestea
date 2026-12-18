@@ -686,6 +686,14 @@ footer{padding-left:max(5%,calc((100vw - 1400px)/2 + 44px))!important;padding-ri
 /* === 4 categorii în rând, aliniate cu rândurile de sus/jos (18.12.2026) === */
 .promo-tiles{grid-template-columns:repeat(4,1fr);max-width:none;margin:0 3.2% 14px;gap:18px}
 @media(max-width:900px){.promo-tiles{grid-template-columns:repeat(2,1fr);max-width:none;margin:0 14px 12px;gap:12px}}
+
+/* === Butoane header mai mici, tip pastilă (18.12.2026) === */
+header nav{gap:9px;align-items:center}
+header nav .btn{font-size:15.5px;font-weight:750;padding:8px 18px;border:1px solid #e7d9c3;border-radius:999px;background:#fbf6ec;color:#2b2118;box-shadow:none;transition:.18s}
+header nav .btn:hover{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+header nav .btn:last-child{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+header nav .btn:last-child:hover{background:#b7794c;border-color:#b7794c}
+@media(max-width:900px){header nav .btn{font-size:14.5px;padding:7px 14px}}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>

@@ -123,3 +123,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Culori pe același model: rochiile simple „Rochie elegantă de seară” și „Rochie albă elegantă scurtă” au poze generate cu același model în Roșu/Alb/Albastru/Roz (assets/culori/). Rochiile care nu sunt simple (florală, croșetată, denim) și produsele fără poze generate rămân doar cu culoarea principală, ca să nu apară alt model sau alt produs la schimbarea culorii. Galeria fiecărui produs demo arată doar poza proprie.
 - „Rochie albă elegantă scurtă” e a doua în rând, imediat după „Rochie elegantă de seară”.
 - Rândul de categorii promo are 4 poze pătrate aliniate cu rândurile de sus și de jos: Tricouri, Geci, Rochii, Accesorii (pe mobil, 2 pe rând).
+- Butoanele din header (Categorii, Produse, Contul meu, Coș) sunt mai mici, tip pastilă cu contur fin; Coșul e închis la culoare.
