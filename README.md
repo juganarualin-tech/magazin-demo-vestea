@@ -171,3 +171,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - „Sub 200 lei”: produse rearanjate amestecat pe categorii, nu după preț crescător.
 - Poze înlocuite/verificate: geacă roz fetițe (doar ea), tricou alb bărbați, rochie crem croșetată, tricou verde damă, palton camel bărbați, geantă neagră — titluri aliniate cu pozele.
 - Paginile se deschid cu tranziție fină (fade + urcare ușoară), fără derulare bruscă de jos în sus.
+- Filtrele de culoare arată doar culorile existente în categoria/genul curent; filtre testate (culoare, mărime).

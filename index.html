@@ -1298,7 +1298,8 @@ function initFilters(){
  if($('gens'))$('gens').innerHTML=['Toate',...GENS].map(g=>`<button class="chip ${g===activeGen?'active':''}" onclick="setGen('${g}')" aria-pressed="${g===activeGen}">${g==='Toate'?'Toate':g} (${g==='Toate'?products.length:genCount(g)})</button>`).join('');
  document.querySelectorAll('[data-gen-btn]').forEach(b=>b.classList.toggle('active',b.dataset.genBtn===activeGen));
  $('cats').innerHTML=catsList().map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)} (${c==='Toate'?scope.length:scope.filter(p=>p.cat===c).length})</button>`).join('');
- const colors=[...new Set(scope.flatMap(p=>productVariants(p).map(v=>v.color)))].sort(), sizes=[...new Set(scope.flatMap(p=>p.sizes))];
+ const catScope=scope.filter(p=>activeCat==='Toate'||(activeCat==='Produsele lunii'?p.badge==='Produsul lunii':p.cat===activeCat));
+ const colors=[...new Set(catScope.flatMap(p=>productVariants(p).map(v=>v.color)))].sort(), sizes=[...new Set(scope.flatMap(p=>p.sizes))];
  const cv=$('color').value, sv=$('size').value;
  $('color').innerHTML='<option value="">Toate culorile</option>'+colors.map(c=>`<option ${c===cv?'selected':''}>${esc(c)}</option>`).join('');
  $('size').innerHTML='<option value="">Toate mărimile</option>'+sizes.map(s=>`<option ${s===sv?'selected':''}>${esc(s)}</option>`).join('');
@@ -1312,7 +1313,8 @@ function initFilters(){
 const COLOR_HEX={'Alb':'#ffffff','Albastru':'#3b6ea5','Albastru deschis':'#9fc3e8','Albastru închis':'#1f3a5f','Auriu':'#c9a227','Bej':'#d9c3a5','Camel':'#b98a5e','Bleumarin':'#1f3a5f','Gri închis':'#4b5563','Crem':'#f3e9d2','Galben':'#f2c94c','Gri':'#9aa0a6','Kaki':'#8a8f6a','Maro':'#7a4a2b','Multicolor':'linear-gradient(135deg,#e76f51,#f2c94c,#2a9d8f,#4361ee)','Negru':'#1d1d1f','Portocaliu':'#f2994a','Roz':'#f2a7bb','Roz pudrat':'#e8c4c4','Roșu':'#c0392b','Verde':'#4e7a51'};
 function renderFilterChips(){
  const scope=activeGen==='Toate'?products:products.filter(p=>productGen(p)===activeGen);
- const colors=[...new Set(scope.flatMap(p=>productVariants(p).map(v=>v.color)))].sort((a,b)=>a.localeCompare(b,'ro'));
+ const catScope=scope.filter(p=>activeCat==='Toate'||(activeCat==='Produsele lunii'?p.badge==='Produsul lunii':p.cat===activeCat));
+ const colors=[...new Set(catScope.flatMap(p=>productVariants(p).map(v=>v.color)))].sort((a,b)=>a.localeCompare(b,'ro'));
  const sizes=['XS','S','M','L','XL','XXL','0-6 luni','6-12 luni','12-18 luni','18-24 luni','2-3 ani','4-5 ani','6-7 ani','8-9 ani','10-11 ani'].filter(z=>scope.some(p=>p.sizes.includes(z)));
  const cw=$('colorSwatches'), sw=$('sizeChips'); if(!cw||!sw)return;
  cw.innerHTML=`<button type="button" class="swatch ${!$('color').value?'active':''}" onclick="setColorFilter('')"><i style="background:linear-gradient(135deg,#fff,#e8ded1)"></i>Toate</button>`+colors.map(c=>`<button type="button" class="swatch ${$('color').value===c?'active':''}" onclick="setColorFilter('${esc(c)}')" aria-pressed="${$('color').value===c}"><i style="background:${COLOR_HEX[c]||'#d9c3a5'}"></i>${esc(c)}</button>`).join('');
