@@ -632,6 +632,12 @@ section{padding-left:3.2%;padding-right:3.2%}
 header{padding-left:max(3.2%,calc((100vw - 1400px)/2 + 44px));padding-right:max(3.2%,calc((100vw - 1400px)/2 + 44px))}
 footer{padding-left:max(5%,calc((100vw - 1400px)/2 + 44px))!important;padding-right:max(5%,calc((100vw - 1400px)/2 + 44px))!important}
 @media(max-width:900px){section{padding-left:16px;padding-right:16px}.hero,.promo-strip{margin-left:14px;margin-right:14px}}
+
+/* === Promo tiles: poze pătrate, încadrate frumos (18.12.2026) === */
+.promo-tiles{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+.promo-tiles button{aspect-ratio:1/1;min-height:0}
+.promo-tiles img{height:100%;object-fit:cover;object-position:center center}
+@media(max-width:900px){.promo-tiles{max-width:430px;margin-left:auto;margin-right:auto}}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
