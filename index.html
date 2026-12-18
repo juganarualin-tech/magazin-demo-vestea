@@ -1289,7 +1289,7 @@ function initFilters(){
  const cv=$('color').value, sv=$('size').value;
  $('color').innerHTML='<option value="">Toate culorile</option>'+colors.map(c=>`<option ${c===cv?'selected':''}>${esc(c)}</option>`).join('');
  $('size').innerHTML='<option value="">Toate mărimile</option>'+sizes.map(s=>`<option ${s===sv?'selected':''}>${esc(s)}</option>`).join('');
- $('totalProducts').textContent=products.length;
+ const tp=$('totalProducts'); if(tp) tp.textContent=products.length;
  renderFilterChips();
  renderTopCats();
  renderLeftMenu();
