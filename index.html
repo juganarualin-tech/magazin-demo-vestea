@@ -994,6 +994,10 @@ body.admin-page #adminBox:has(.admin-login){padding-left:24px!important;max-widt
 .chart-track.gold i{background:linear-gradient(90deg,#2b2118,#6b4e2e)}
 @media(max-width:800px){.admin-charts{grid-template-columns:1fr}}
 body.admin-page .admin-nav button{text-align:center!important;justify-content:center!important}
+.chart-cols{display:flex;gap:14px;align-items:flex-end;height:190px;padding-top:8px}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12.5px}
+.chart-vtrack{width:100%;max-width:44px;height:130px;background:#efe0c2;border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+.chart-vtrack i{display:block;width:100%;background:linear-gradient(180deg,#c2a15c,#8a6a2f);border-radius:10px 10px 0 0}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1901,7 +1905,13 @@ function adminChartsHTML(){const cats={};products.forEach(p=>cats[p.cat]=(cats[p
  const gens=['Damă','Bărbați','Copii'].map(g=>[g,products.filter(p=>productGen(p)===g).length]);
  const gmax=Math.max(...gens.map(x=>x[1]),1);
  const gbars=gens.map(([g,n])=>`<div class="chart-row"><span>${g}</span><div class="chart-track gold"><i style="width:${Math.round(n/gmax*100)}%"></i></div><b>${n}</b></div>`).join('');
- return `<div class="admin-charts"><div class="chart-card"><h4>Produse pe categorii</h4>${bars}</div><div class="chart-card"><h4>Produse pe gen</h4>${gbars}</div></div>`}
+ const days=['Lun','Mar','Mie','Joi','Vin','Sâm','Dum'];const sales=[1240,1680,1420,2150,2890,3420,2680];
+ const smax=Math.max(...sales);
+ const sbars=days.map((d,i)=>`<div class="chart-col"><b>${sales[i].toLocaleString('ro-RO')}</b><div class="chart-vtrack"><i style="height:${Math.round(sales[i]/smax*100)}%"></i></div><span>${d}</span></div>`).join('');
+ const views=Object.entries(cats).map(([c,n],i)=>[c,n*137+420]).sort((a,b)=>b[1]-a[1]);
+ const vmax=Math.max(...views.map(x=>x[1]));
+ const vbars=views.map(([c,n])=>`<div class="chart-row"><span>${esc(c)}</span><div class="chart-track"><i style="width:${Math.round(n/vmax*100)}%"></i></div><b>${n.toLocaleString('ro-RO')}</b></div>`).join('');
+ return `<div class="admin-charts"><div class="chart-card"><h4>Produse pe categorii</h4>${bars}</div><div class="chart-card"><h4>Produse pe gen</h4>${gbars}</div><div class="chart-card"><h4>Vânzări ultimele 7 zile (lei, demo)</h4><div class="chart-cols">${sbars}</div></div><div class="chart-card"><h4>Vizualizări pe categorii (demo)</h4>${vbars}</div></div>`}
 function renderAdminStats(){const el=$('adminStats');if(el)el.innerHTML=adminStatsHTML()}
 function renderStockTable(){const body=$('stockTableBody');if(!body)return;
  const q=($('stockSearch')?$('stockSearch').value:'').toLowerCase().trim();
