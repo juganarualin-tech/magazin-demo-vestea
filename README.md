@@ -167,3 +167,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Eliminată poza mare rămasă pe homepage după caseta „Eleganță pentru fiecare zi”.
 - Login cont client și cu utilizator (vestea_demo/vestea_demo, utilizator la înregistrare sau partea dinainte de @ din email); cursor pointer pe logo VESTEA.
 - Adăugate câte 4 produse noi în fiecare dintre cele 8 categorii (32 total, acum 112), poze generate și verificate să coincidă cu titlurile/culorile. Login cu utilizator reparat.
+- Pe homepage, secțiunea Articole de stil arată doar 3 articole (toate 6 rămân pe pagina Blog).
