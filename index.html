@@ -1749,7 +1749,7 @@ function renderFavorites(){const list=favorites().map(id=>products.find(p=>p.id=
  :`<div class="fav-empty"><div style="font-size:42px">♡</div><h3>Nu ai încă produse favorite</h3><p class="muted">Apasă inima de pe un produs și îl găsești aici, gata de comandat.</p><button class="btn primary" onclick="scrollToId('produse')">Vezi produsele</button></div>`}
 function setAccountTab(tab){accountTab=tab;renderAccount()}
 function renderAccount(){const area=$('accountArea');if(!area)return;const c=currentCustomer();
- const btn=$('accountBtn');if(btn)btn.textContent=c?('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4-6 8-6s7.1 2.2 8 6"/></svg>  '+c.name.split(' ')[0]):'Contul meu';
+ const btn=$('accountBtn');if(btn)btn.innerHTML=c?('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-3.8 4-6 8-6s7.1 2.2 8 6"/></svg>  '+c.name.split(' ')[0]):'Contul meu';
  if(c){const my=orders.filter(o=>(o.email||'').toLowerCase()===c.email);
   area.innerHTML=`<div class="eyebrow">Bine ai venit</div><h2 style="font-size:34px">${esc(c.name)}</h2><p class="muted">${esc(c.email)} • ${favorites().length} favorite salvate</p>
   <form class="account-form" onsubmit="updateCustomer(event)">
