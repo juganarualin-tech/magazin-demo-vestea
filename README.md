@@ -177,3 +177,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Buton WhatsApp pe numărul real al lui Alin: 0766 375 680.
 - Toate emoji-urile înlocuite cu pictograme SVG aurii, inclusiv în admin.
 - Secțiunea Catalog/Produse eliminată de pe homepage (rămâne pe pagina Produse și categorii).
+- Poza de previzualizare (og:image) premium: rochie verde smarald pe trepte de marmură, og.jpg.
