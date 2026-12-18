@@ -151,3 +151,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Banner Tricouri: băiatul centrat în poză, fără spațiu mare gol în stânga.
 - Banner Ținute: 3 fete cu ținute complete diferite (roz, verde salvie, bej). Săgeată carousel SVG mai mare, centrată.
 - Articolul blog despre rochia elegantă: poză nouă, altă femeie în rochie lungă șampanie-aurie.
+- Articolul Accesorii: geantă nouă crem cu accesorii aurii. Articolele blog clicabile pe poză și titlu, deschid articolul complet.
