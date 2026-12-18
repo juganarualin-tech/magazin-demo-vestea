@@ -124,3 +124,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - „Rochie albă elegantă scurtă” e a doua în rând, imediat după „Rochie elegantă de seară”.
 - Rândul de categorii promo are 4 poze pătrate aliniate cu rândurile de sus și de jos: Tricouri, Geci, Rochii, Accesorii (pe mobil, 2 pe rând).
 - Butoanele din header (Categorii, Produse, Contul meu, Coș) sunt mai mici, tip pastilă cu contur fin; Coșul e închis la culoare.
+- Meniul Categorii din stânga nu mai are săgeți și e mai compact (titlu, butoane și spații mai mici).
