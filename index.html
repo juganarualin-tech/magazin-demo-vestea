@@ -1036,8 +1036,8 @@ let activeCat='Toate',activeGen='Toate', adminLogged=sessionStorage.getItem('cj_
    2) Cont demo pentru clienți: utilizator demo, parola demo.
    La proiectul real, autentificarea se face pe server, cu baza de date a clientului. */
 const ADMIN_ACCOUNTS=[
- {email:'juganaru.alin@gmail.com',username:'alin',password:'',role:'proprietar',label:'Alin J (proprietar)'},
- {email:'',username:'demo',password:'demo',role:'demo',label:'Cont demo client'}
+ {email:'juganaru.alin@gmail.com',username:'alin_samson',password:'',role:'proprietar',label:'Alin Samson (admin)'},
+ {email:'',username:'vestea_demo',password:'vestea_demo',role:'demo',label:'Cont demo clienți'}
 ];
 function passHash(v){let h=5381;const str='vestea-salt::'+v;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return 'h'+h.toString(16)}
 let adminRole=sessionStorage.getItem('cj_admin_role')||'';
@@ -1368,10 +1368,10 @@ function placeOrder(e){e.preventDefault();captureCheckoutState();const total=car
 function closeAll(){document.querySelectorAll('.drawer,.modal').forEach(x=>x.classList.remove('open'))}
 function openAdmin(){$('adminModal').classList.add('open');renderAdmin()}
 function renderAdmin(){if(!adminLogged){$('adminBox').innerHTML=`<div class="row"><h2>Admin demo</h2><button class="btn" onclick="closeAll()">Închide</button></div>
- <p class="muted"><b>Contul lui Alin:</b> intră cu emailul tău și adaugi tu parola la prima autentificare.<br><b>Cont demo pentru clienți:</b> utilizator <b>demo</b>, parolă <b>demo</b>.</p><form onsubmit="loginAdmin(event)">
- <label>Utilizator / email<input id="adUser" required autocomplete="username" placeholder="emailul lui Alin sau demo"></label><label>Parolă<input id="adPass" type="password" required autocomplete="current-password"></label><div id="adErr"></div>
+ <p class="muted"><b>Admin (Alin Samson):</b> utilizator <b>alin_samson</b> — la prima autentificare îți alegi tu parola (minim 6 caractere) și rămâne salvată.<br><b>Cont demo pentru clienți:</b> utilizator <b>vestea_demo</b>, parolă <b>vestea_demo</b>.</p><form onsubmit="loginAdmin(event)">
+ <label>Utilizator / email<input id="adUser" required autocomplete="username" placeholder="alin_samson sau vestea_demo"></label><label>Parolă<input id="adPass" type="password" required autocomplete="current-password"></label><div id="adErr"></div>
  <button class="btn primary">Intră în admin</button></form>`;return}
- $('adminBox').innerHTML=`<div class="row"><h2>Admin — VESTEA</h2><p class="muted">Cont: <b>${esc(adminRole==='proprietar'?'Alin J (proprietar)':'Demo client')}</b></p><span><button class="btn" onclick="logoutAdmin()">Ieși</button> <button class="btn" onclick="closeAll()">Închide</button></span></div>
+ $('adminBox').innerHTML=`<div class="row"><h2>Admin — VESTEA</h2><p class="muted">Cont: <b>${esc(adminRole==='proprietar'?'alin_samson (admin)':'vestea_demo (client demo)')}</b></p><span><button class="btn" onclick="logoutAdmin()">Ieși</button> <button class="btn" onclick="closeAll()">Închide</button></span></div>
  <p class="muted">${products.length} produse • ${orders.length} comenzi demo • Clientul își adaugă singur produsele de aici.</p>
  <h3>Adaugă / editează produs</h3><form onsubmit="saveProduct(event)"><input type="hidden" id="pId">
  <label>Nume produs<input id="pName" required></label><label>Pentru cine?<select id="pGen"><option>Damă</option><option>Bărbați</option><option>Copii</option></select></label><label>Categorie<input id="pCat" required placeholder="Ex: Rochii"></label>
@@ -1397,7 +1397,7 @@ const _renderAdminOrig=renderAdmin;renderAdmin=function(){_renderAdminOrig();if(
 function filterAdminProducts(q){q=String(q||'').toLowerCase().trim();document.querySelectorAll('#adminTable tr[data-search]').forEach(r=>{r.style.display=!q||r.dataset.search.includes(q)?'':'none'})}
 function loginAdmin(e){e.preventDefault();const id=$('adUser').value.trim().toLowerCase();const pass=$('adPass').value;
  const acc=ADMIN_ACCOUNTS.find(a=>id===a.username||(a.email&&id===a.email.toLowerCase()));
- if(!acc){$('adErr').innerHTML='<div class="err">Cont necunoscut. Folosește emailul lui Alin sau contul demo.</div>';return}
+ if(!acc){$('adErr').innerHTML='<div class="err">Cont necunoscut. Folosește alin_samson (admin) sau vestea_demo (clienți).</div>';return}
  if(acc.role==='proprietar'){
    const saved=localStorage.getItem('cj_owner_pass');
    if(!saved){
@@ -1407,7 +1407,7 @@ function loginAdmin(e){e.preventDefault();const id=$('adUser').value.trim().toLo
      renderAdmin();toast('Parola contului tău a fost salvată. Bine ai venit, Alin!');return;
    }
    if(passHash(pass)!==saved){$('adErr').innerHTML='<div class="err">Parolă greșită pentru contul lui Alin.</div>';return}
- }else if(pass!==acc.password){$('adErr').innerHTML='<div class="err">Date greșite. Cont demo: demo / demo</div>';return}
+ }else if(pass!==acc.password){$('adErr').innerHTML='<div class="err">Date greșite. Cont demo clienți: vestea_demo / vestea_demo</div>';return}
  adminLogged=true;adminRole=acc.role;sessionStorage.setItem('cj_admin','1');sessionStorage.setItem('cj_admin_role',acc.role);
  renderAdmin();toast(acc.role==='proprietar'?'Bine ai venit, Alin!':'Bine ai venit în adminul demo')}
 function logoutAdmin(){adminLogged=false;adminRole='';sessionStorage.removeItem('cj_admin');sessionStorage.removeItem('cj_admin_role');renderAdmin()}

@@ -141,3 +141,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Banner Geci și paltoane: două femei, una cu geacă groasă camel, una cu palton lung burgundy. Banner Rochii: femeie nouă, rochie lungă verde smarald, încadrată întreagă în casetă.
 - Site-ul se poate instala pe mobil ca aplicație (PWA): manifest, service worker, iconițe și buton „📲 Instalează aplicația”.
 - Aranjare mobil + tabletă: meniu categorii derulabil orizontal, banner încadrat, beneficii 2x2, categorii 2 pe rând pe telefon / 4 pe tabletă, produse 2 pe rând pe telefon / 3 pe tabletă, blog și footer adaptate, fără derulare laterală.
+- Admin: utilizator alin_samson (parola și-o alege la prima autentificare). Cont demo pentru clienți: vestea_demo / vestea_demo.
