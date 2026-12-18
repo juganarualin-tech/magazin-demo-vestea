@@ -746,6 +746,14 @@ footer{padding-left:max(5%,calc((100vw - 1570px)/2 + 50px))!important;padding-ri
 /* === „- creat de Alin J” centrat pe înălțimea VESTEA (18.12.2026) === */
 .logo-header{align-items:center}
 .logo-header .logo-by{transform:translateY(-1px)}
+
+/* === Casetă Blog spre pagina cu toate articolele (18.12.2026) === */
+.blog-cta{margin:4px 3.2% 30px;background:linear-gradient(120deg,#2b2118,#4a3623 55%,#6b4e2e);color:#fdf6ea;border-radius:28px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:0 18px 40px rgba(74,54,35,.25)}
+.blog-cta-tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.blog-cta h2{margin:12px 0 8px;font-size:34px;color:#fff}
+.blog-cta p{margin:0;color:#f0e2cc;font-size:16.5px;line-height:1.55;max-width:760px}
+.blog-cta-btn{flex:0 0 auto;font-size:17px;padding:15px 28px;border-radius:999px}
+@media(max-width:760px){.blog-cta{margin:4px 14px 24px;flex-direction:column;align-items:flex-start;padding:26px 24px}.blog-cta h2{font-size:27px}}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -820,6 +828,13 @@ footer{padding-left:max(5%,calc((100vw - 1570px)/2 + 50px))!important;padding-ri
 <button class="btn gold" onclick="setCat('Produsele lunii')">Vezi categoria Produsele lunii →</button></div>
 <div class="month-grid" id="monthGrid"></div>
 </div></section>
+
+<section class="blog-cta" aria-label="Blog VESTEA">
+<div class="blog-cta-text"><span class="blog-cta-tag">✍️ Blog VESTEA</span>
+<h2>Sfaturi de stil, pe blog</h2>
+<p>Toate cele 6 articole: cum alegi rochia elegantă, sacou sau blazer, asortarea culorilor, mărimea potrivită online, ținute de birou și accesorii elegante.</p></div>
+<button class="btn gold blog-cta-btn" onclick="scrollToId('blog')">Vezi toate articolele →</button>
+</section>
 
 <section id="produse"><button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button><nav class="catalog-crumb" id="catalogCrumb" aria-label="Cale categorie"></nav><div class="eyebrow" id="catalogEyebrow">Catalog</div><h2 id="catalogTitle">Produse</h2><p class="muted" id="catalogSubtitle">Toate produsele magazinului, pentru Damă, Bărbați și Copii — apasă pe un produs ca să-l vezi în pagina lui.</p>
 <div class="catalog-layout">
