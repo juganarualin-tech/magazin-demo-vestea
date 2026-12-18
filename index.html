@@ -984,6 +984,7 @@ body.admin-page header,body.admin-page main,body.admin-page footer,body.admin-pa
 .promo-strip{max-width:980px;margin-left:auto!important;margin-right:auto!important;background:linear-gradient(145deg,#e9d6b4,#d3b483)!important;color:#2b2118!important}.promo-strip h3,.promo-strip p{color:#2b2118!important}
 .home-blog{display:none!important}
 .newsletter{max-width:640px!important}
+body.admin-page #adminBox:has(.admin-login){padding-left:24px!important;max-width:560px!important;margin:60px auto!important}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1644,10 +1645,10 @@ function placeOrder(e){e.preventDefault();captureCheckoutState();const total=car
  toast('Comandă demo trimisă: '+order.nr)}
 function closeAll(){document.querySelectorAll('.drawer,.modal').forEach(x=>x.classList.remove('open'));if(location.hash==='#admin'){document.body.classList.remove('admin-page');history.pushState(null,'','#');showHomePage()}}
 function openAdmin(){if(location.hash!=='#admin')location.hash='#admin';$('adminModal').classList.add('open');document.body.classList.add('admin-page');renderAdmin()}
-function renderAdmin(){if(!adminLogged){$('adminBox').innerHTML=`<div class="row"><h2>Admin demo</h2><button class="btn" onclick="closeAll()">Închide</button></div>
+function renderAdmin(){if(!adminLogged){$('adminBox').innerHTML=`<div class="admin-login"><div class="row"><h2>Admin demo</h2><button class="btn" onclick="closeAll()">Închide</button></div>
  <p class="muted"><b>Admin (Alin Samson):</b> utilizator <b>alin_samson</b> — la prima autentificare îți alegi tu parola (minim 6 caractere) și rămâne salvată.<br><b>Cont demo pentru clienți:</b> utilizator <b>vestea_demo</b>, parolă <b>vestea_demo</b>.</p><form onsubmit="loginAdmin(event)">
  <label>Utilizator / email<input id="adUser" required autocomplete="username" placeholder="alin_samson sau vestea_demo"></label><label>Parolă<input id="adPass" type="password" required autocomplete="current-password"></label><div id="adErr"></div>
- <button class="btn primary">Intră în admin</button></form>`;return}
+ <button class="btn primary">Intră în admin</button></form></div>`;return}
  $('adminBox').innerHTML=`<div class="row"><h2>Admin — VESTEA</h2><p class="muted">Cont: <b>${esc(adminRole==='proprietar'?'alin_samson (admin)':'vestea_demo (client demo)')}</b></p><span><button class="btn" onclick="logoutAdmin()">Ieși</button> <button class="btn" onclick="closeAll()">Închide</button></span></div>
  <p class="muted">${products.length} produse • ${orders.length} comenzi demo • Clientul își adaugă singur produsele de aici.</p>
  <h3>Adaugă / editează produs</h3><form onsubmit="saveProduct(event)"><input type="hidden" id="pId">
