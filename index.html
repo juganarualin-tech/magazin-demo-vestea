@@ -2132,6 +2132,11 @@ body.dark header,body.dark footer,body.dark .card,body.dark .benefit,body.dark .
 body.dark h1,body.dark h2,body.dark h3,body.dark .card h3,body.dark a{color:#f7ecd4!important}
 body.dark .muted,body.dark p{color:#d8c9ae!important}
 body.dark input,body.dark select,body.dark textarea{background:#2e251b!important;color:#f3e9d2!important;border-color:#57452e!important}
+/* Aliniere cifre meniu mobil + buton Dark mai jos */
+#drawerCats button{display:grid!important;grid-template-columns:minmax(0,1fr) 52px 18px;column-gap:10px;align-items:center}
+#drawerCats .drawer-count{justify-self:center;min-width:42px;text-align:center;box-sizing:border-box;margin-left:0}
+#drawerCats .left-arrow{justify-self:end}
+@media(max-width:700px){#darkBtn{bottom:80px!important}}
 </style>
 <div id="exitPopup" role="dialog" aria-label="Ofertă specială"><div class="box"><h2>Stai puțin! <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.2C7.5 3.6 12 3.8 12 8zM12 8s4.5.2 4.5-2.2C16.5 3.6 12 3.8 12 8z"/></svg> </h2><p>Îți oferim <b>-10% reducere</b> la prima comandă.</p><div class="code">VESTEA10</div><p class="muted">Scrie codul în coș, la checkout.</p><button class="btn primary" onclick="document.getElementById('exitPopup').classList.remove('open')">Mulțumesc!</button></div></div>
 <button id="darkBtn" onclick="toggleDark()" aria-label="Mod întunecat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>  Dark</button>
