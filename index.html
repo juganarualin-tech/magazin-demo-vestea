@@ -1647,7 +1647,7 @@ function placeOrder(e){e.preventDefault();captureCheckoutState();const total=car
 function closeAll(){document.querySelectorAll('.drawer,.modal').forEach(x=>x.classList.remove('open'));if(location.hash==='#admin'){document.body.classList.remove('admin-page');history.pushState(null,'','#');showHomePage()}}
 function openAdmin(){if(location.hash!=='#admin')location.hash='#admin';$('adminModal').classList.add('open');document.body.classList.add('admin-page');renderAdmin()}
 function renderAdmin(){if(!adminLogged){$('adminBox').innerHTML=`<div class="admin-login"><div class="row"><h2>Admin demo</h2><button class="btn" onclick="closeAll()">Închide</button></div>
- <p class="muted"><b>Admin (Alin Samson):</b> utilizator <b>alin_samson</b> — la prima autentificare îți alegi tu parola (minim 6 caractere) și rămâne salvată.<br><b>Cont demo pentru clienți:</b> utilizator <b>vestea_demo</b>, parolă <b>vestea_demo</b>.</p><form onsubmit="loginAdmin(event)">
+ <form onsubmit="loginAdmin(event)">
  <label>Utilizator / email<input id="adUser" required autocomplete="username" placeholder="alin_samson sau vestea_demo"></label><label>Parolă<input id="adPass" type="password" required autocomplete="current-password"></label><div id="adErr"></div>
  <button class="btn primary">Intră în admin</button></form></div>`;return}
  $('adminBox').innerHTML=`<div class="row"><h2>Admin — VESTEA</h2><p class="muted">Cont: <b>${esc(adminRole==='proprietar'?'alin_samson (admin)':'vestea_demo (client demo)')}</b></p><span><button class="btn" onclick="logoutAdmin()">Ieși</button> <button class="btn" onclick="closeAll()">Închide</button></span></div>
