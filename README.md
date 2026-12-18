@@ -166,3 +166,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Admin testat complet (login, produse adăugare/editare/ștergere/căutare, comenzi+status, clienți, stocuri +/-, cupoane, setări, CSV import/export): reparat stocul după comandă (sări de la 6 la 15 la rochiile cu variante).
 - Eliminată poza mare rămasă pe homepage după caseta „Eleganță pentru fiecare zi”.
 - Login cont client și cu utilizator (vestea_demo/vestea_demo, utilizator la înregistrare sau partea dinainte de @ din email); cursor pointer pe logo VESTEA.
+- Adăugate câte 4 produse noi în fiecare dintre cele 8 categorii (32 total, acum 112), poze generate și verificate să coincidă cu titlurile/culorile. Login cu utilizator reparat.
