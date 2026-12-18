@@ -138,3 +138,5 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Casetă „Sfaturi de stil, pe blog” după Produsele lunii, cu buton spre pagina separată Blog cu toate cele 6 articole.
 - Iconița Retur din footer e nouă: două săgeți circulare.
 - Paginile se deschid direct sus după click, fără derulare animată de jos în sus.
+- Banner Geci și paltoane: două femei, una cu geacă groasă camel, una cu palton lung burgundy. Banner Rochii: femeie nouă, rochie lungă verde smarald, încadrată întreagă în casetă.
+- Site-ul se poate instala pe mobil ca aplicație (PWA): manifest, service worker, iconițe și buton „📲 Instalează aplicația”.
