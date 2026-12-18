@@ -2148,4 +2148,23 @@ const _enhanceBlog=setInterval(()=>{const nav=document.querySelector('.admin-nav
   box.appendChild(sec);renderBlogAdminList();adminGo('adminDashboard')}},800);
 document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('cj_blog_articles'))renderBlogCards()});
 </script>
+<script>
+function saveIntegrations(e){e.preventDefault();const d={};['intCourier','intCourierKey','intInvoice','intInvoiceKey','intPayment','intPaymentKey'].forEach(id=>d[id]=document.getElementById(id).value.trim());
+ localStorage.setItem('cj_integrations',JSON.stringify(d));toast('Integrări salvate (demo)')}
+const _enhInt=setInterval(()=>{const nav=document.querySelector('.admin-nav');const box=document.getElementById('adminBox');
+ if(nav&&box&&!document.getElementById('admin-integrari')){
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='Integrări';b.onclick=()=>adminGo('admin-integrari');nav.appendChild(b);
+  let d={};try{d=JSON.parse(localStorage.getItem('cj_integrations'))||{}}catch(e){}
+  const sec=document.createElement('div');sec.id='admin-integrari';
+  sec.innerHTML=`<h3>Integrări — curieri, facturare, plată</h3><p class="muted">La clientul real, conturile sunt ale lui (curier, facturare, procesator de plăți); aici se leagă cheile API primite de la fiecare furnizor.</p>
+  <form onsubmit="saveIntegrations(event)">
+  <label>Curier (AWB automat)<select id="intCourier"><option value="">Alege curierul</option>${['FAN Courier','Sameday','Cargus','DPD','GLS'].map(x=>`<option ${d.intCourier===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Cheie API curier<input id="intCourierKey" value="${esc(d.intCourierKey||'')}" placeholder="Cheia primită de la curier"></label>
+  <label>Facturare automată<select id="intInvoice"><option value="">Alege facturarea</option>${['SmartBill','Oblio','FGO','Facturis'].map(x=>`<option ${d.intInvoice===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Cheie API facturare<input id="intInvoiceKey" value="${esc(d.intInvoiceKey||'')}" placeholder="Cheia primită de la facturare"></label>
+  <label>Plată cu cardul<select id="intPayment"><option value="">Alege procesatorul</option>${['Stripe','Netopia','EuPlătesc','PayU'].map(x=>`<option ${d.intPayment===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Cheie API plată<input id="intPaymentKey" value="${esc(d.intPaymentKey||'')}" placeholder="Cheia primită de la procesator"></label>
+  <button class="btn primary">Salvează integrările</button></form>`;
+  box.appendChild(sec)}},900);
+</script>
 </body></html>
