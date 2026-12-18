@@ -107,3 +107,10 @@ Fiecare variantă arată același produs în culoarea respectivă (pozele produs
 
 ## Meniu mobil compact (17.12.2026)
 Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produse/Cont/Coș pe un rând, Toate/Damă/Bărbați/Copii pe un rând, apoi categoriile ca listă simplă cu rânduri de 44px. Antetul meniului rămâne fix sus, conținutul se derulează în jos în interiorul meniului (100dvh, fără depășiri laterale), ușor de navigat cu degetul.
+
+## Banner mai mic + pagini separate (18.12.2026)
+
+- Bannerul principal e mai mic: pe desktop înălțime 400px (înainte 520px), titlu și buton mai mici, meniul de categorii din stânga mai compact; pe mobil poza bannerului e mai lată (21/10) și textul mai compact.
+- Categoriile se deschid în pagini separate, nu se mai derulează în jos: fiecare categorie are adresa ei (ex. `#categorie/rochii`, `#categorie/rochii?gen=dama`), cu titlul categoriei, breadcrumb Acasă › Damă › Rochii și buton „Înapoi la pagina principală”. Butonul Înapoi al browserului funcționează.
+- Toate link-urile interne deschid pagini separate: Produse (`#produse`), Cont (`#cont`), Favorite (`#favorite`), Blog (`#blog`), Damă/Bărbați/Copii și categoriile din meniul stânga, panoul „Categorii” de sus, sertarul mobil, banner, promo tiles, articolele de blog, breadcrumb-ul produsului și footer. Filtrele din pagina categoriei rămân pe loc, fără derulare.
+- În footer, pictogramele Livrare 24–48h / Retur 30 de zile / Card-ramburs / Plată sigură sunt acum medalioane aurii rotunde cu pictograme mari și clare; pictogramele emoji de la Damă/Bărbați/Copii din footer au fost eliminate.

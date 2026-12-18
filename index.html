@@ -572,6 +572,58 @@ html,body{overflow-x:clip}
  .home-top .promo-slide .promo-img-link{height:340px;aspect-ratio:auto}
  .home-top .promo-slide .promo-img-link img{height:100%!important}
 }
+
+/* === Banner mai mic (18.12.2026) === */
+.home-top{margin-top:20px}
+.home-top .promo-slide{min-height:400px}
+.home-top .promo-slide img{min-height:400px}
+.home-top .promo-copy{padding:36px 42px;gap:14px}
+.home-top .promo-tag{font-size:18px}
+.home-top .promo-copy h2{font-size:clamp(32px,3vw,46px);line-height:1.1}
+.home-top .promo-price{font-size:24px}
+.home-top .promo-copy .btn.primary{padding:13px 30px;font-size:19px}
+.carousel-btn.next{width:68px;height:54px;font-size:30px}
+.left-menu{padding:18px 16px;gap:8px}
+.left-menu h3{font-size:27px;margin:0 4px 6px}
+.left-menu button{padding:11px 15px;font-size:17px}
+.hero-copy{padding:36px 42px}
+.hero h1{font-size:clamp(32px,3.4vw,46px)}
+.hero img{min-height:300px}
+@media(max-width:900px){
+ .home-top .promo-slide .promo-img-link{aspect-ratio:21/10}
+ .home-top .promo-slide img{aspect-ratio:21/10}
+ .home-top .promo-copy{padding:18px 20px 20px!important;gap:9px}
+ .home-top .promo-copy h2{font-size:26px}
+ .home-top .promo-tag{font-size:14px}
+ .home-top .promo-price{font-size:19px}
+ .home-top .promo-copy .btn.primary{padding:11px 24px;font-size:16px}
+ .carousel-btn.next{width:52px!important;height:42px!important;font-size:23px}
+ .hero img{min-height:220px;max-height:280px}
+}
+@media(min-width:641px) and (max-width:900px){
+ .home-top .promo-slide .promo-img-link{height:250px}
+ .home-top .promo-slide img{height:250px!important}
+}
+/* === Pagini separate: categorii / produse / cont / favorite / blog === */
+body[data-page="categorie"] #homePage>*:not(#produse),
+body[data-page="produse"] #homePage>*:not(#produse),
+body[data-page="cont"] #homePage>*:not(#cont),
+body[data-page="favorite"] #homePage>*:not(#favorite),
+body[data-page="blog"] #homePage>*:not(#blog){display:none!important}
+body[data-page="categorie"] #produse,body[data-page="produse"] #produse,
+body[data-page="cont"] #cont,body[data-page="favorite"] #favorite,body[data-page="blog"] #blog{padding-top:26px;min-height:55vh}
+.catalog-back{display:none;margin:0 0 14px}
+body[data-page="categorie"] .catalog-back,body[data-page="produse"] .catalog-back,
+body[data-page="cont"] .catalog-back,body[data-page="favorite"] .catalog-back,body[data-page="blog"] .catalog-back{display:inline-flex}
+.catalog-crumb{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;color:#8a7a68;font-weight:700;font-size:14px}
+body[data-page="categorie"] .catalog-crumb{display:flex}
+.catalog-crumb button{border:0;background:none;padding:0;font:inherit;color:#b7794c;cursor:pointer;font-weight:900}
+.catalog-crumb button:hover{text-decoration:underline}
+/* === Pictograme frumoase în footer (livrare / retur / card / plată sigură) === */
+.trust-badges{gap:10px}
+.trust-badges>span{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:linear-gradient(145deg,rgba(255,243,214,.10),rgba(201,162,39,.06));border:1px solid rgba(230,196,124,.38);color:#f7ecd4;font-size:14px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.trust-badges .trust-icon{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;color:#8a5a1d;background:radial-gradient(circle at 32% 28%,#fff8e6 0%,#f3ddae 55%,#e0ba72 100%);border:1px solid rgba(240,205,130,.65);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.trust-badges .trust-icon svg{width:21px;height:21px;display:block;stroke-width:2}
 </style></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -635,7 +687,7 @@ html,body{overflow-x:clip}
 <div class="month-grid" id="monthGrid"></div>
 </div></section>
 
-<section id="produse"><div class="eyebrow">Catalog</div><h2>Produse</h2><p class="muted">Filtrează pe Damă / Bărbați / Copii, categorie, culoare și mărime — ca într-un magazin online modern.</p>
+<section id="produse"><button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button><nav class="catalog-crumb" id="catalogCrumb" aria-label="Cale categorie"></nav><div class="eyebrow" id="catalogEyebrow">Catalog</div><h2 id="catalogTitle">Produse</h2><p class="muted" id="catalogSubtitle">Filtrează pe Damă / Bărbați / Copii, categorie, culoare și mărime — ca într-un magazin online modern.</p>
 <div class="catalog-layout">
 <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filtre produse">
 <div class="eyebrow">Filtre</div><h3>Alege ce ți se potrivește</h3><p class="muted">Gen, categorie, culoare, mărime și sortare, toate în stânga.</p>
@@ -655,12 +707,14 @@ html,body{overflow-x:clip}
 
 
 <section id="favorite" aria-label="Produse favorite">
+<button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button>
 <div class="eyebrow">♡ Favoritele tale</div><h2>Produse favorite</h2>
 <p class="muted">Apasă inima de pe orice produs și îl găsești aici. Favoritele se salvează pe contul tău de client, ca să le regăsești ușor.</p>
 <div id="favArea"></div>
 </section>
 
 <section id="cont" aria-label="Cont client">
+<button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button>
 <div class="account-wrap">
 <div class="account-benefits"><div class="eyebrow" style="color:#f5d67b">Cont client VESTEA</div>
 <h2>Comanzi mai repede, cu contul tău</h2>
@@ -671,6 +725,7 @@ html,body{overflow-x:clip}
 </div></section>
 
 <section id="blog" class="blog-section" aria-label="Blog VESTEA">
+<button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button>
 <div class="eyebrow">Blog VESTEA</div><h2>Sfaturi de stil și ghiduri de cumpărături</h2>
 <p class="muted">Articole despre îmbrăcăminte elegantă, rochii, sacouri, culori, mărimi și accesorii — cu legături directe spre produsele din magazin.</p>
 <div class="blog-grid">
@@ -725,7 +780,7 @@ html,body{overflow-x:clip}
 <p style="color:#cfc8bd;line-height:1.65">Magazin online demo de haine elegante: rochii, bluze, tricouri, pantaloni, geci, ținute, sacouri și accesorii, cu filtre, favorite, cont client, coș, checkout și admin.</p>
 <div class="trust-badges" aria-label="Livrare, retur și plată"><span><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3z"/><path d="M14 10h3.4L21 13.6V16h-7"/><path d="M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M9 17h6.5M3 17h2M19.5 17H21"/></svg></span>Livrare 24–48h</span><span><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/><path d="M10 3 6.5 6.5 10 10"/><path d="M6.5 6.5H15a5 5 0 0 1 5 5v.5"/><path d="M12.5 14.5h.01"/></svg></span>Retur 30 de zile</span><span><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M6.5 15h4"/></svg></span>Card / ramburs</span><span><span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 5.8v5.4c0 4.5 2.9 7.7 7 9.3 4.1-1.6 7-4.8 7-9.3V5.8L12 3Z"/><path d="m9 11.8 2 2 4.2-4.4"/></svg></span>Plată sigură</span></div></div>
 <div><h3>Categorii</h3>
-<button class="linklike" onclick="setGen('Damă')">👩 Damă</button><button class="linklike" onclick="setGen('Bărbați')">👨 Bărbați</button><button class="linklike" onclick="setGen('Copii')">🧒 Copii</button>
+<button class="linklike" onclick="setGen('Damă')">Damă</button><button class="linklike" onclick="setGen('Bărbați')">Bărbați</button><button class="linklike" onclick="setGen('Copii')">Copii</button>
 <button class="linklike" onclick="setCat('Rochii')">Rochii</button><button class="linklike" onclick="setCat('Bluze &amp; Cămăși')">Bluze &amp; Cămăși</button><button class="linklike" onclick="setCat('Tricouri')">Tricouri</button><button class="linklike" onclick="setCat('Pantaloni &amp; Jeans')">Pantaloni &amp; Jeans</button><button class="linklike" onclick="setCat('Geci &amp; Paltoane')">Geci &amp; Paltoane</button><button class="linklike" onclick="setCat('Sacouri &amp; Blazere')">Sacouri &amp; Blazere</button><button class="linklike" onclick="setCat('Accesorii elegante')">Accesorii elegante</button></div>
 <div><h3>Contul meu</h3>
 <button class="linklike" onclick="scrollToId('cont')">Login / Înregistrare</button><button class="linklike" onclick="scrollToId('favorite')">Produse favorite</button><button class="linklike" onclick="openCart()">Coșul meu</button><button class="linklike" onclick="scrollToId('blog')">Blog</button><button class="linklike" onclick="openAdmin()">Admin demo</button></div>
@@ -823,9 +878,32 @@ const $=id=>document.getElementById(id), money=v=>Number(v).toFixed(2).replace('
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){localStorage.setItem('cj_products',JSON.stringify(products));localStorage.setItem('cj_orders',JSON.stringify(orders));localStorage.setItem('cj_cart',JSON.stringify(cart))}
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
-function showHomePage(){const h=$('homePage'),pp=$('productPage');if(h)h.hidden=false;if(pp)pp.hidden=true;document.title='VESTEA | Magazin online de haine elegante – creat de Alin J'}
-function goHome(section){showHomePage();if(section){history.pushState(null,'','#'+section);requestAnimationFrame(()=>{const el=$(section);if(el)el.scrollIntoView({behavior:'smooth'})})}else{history.pushState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})}}
-function scrollToId(id){const pp=$('productPage');if(pp&&!pp.hidden){goHome(id);return}const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+function showHomePage(){const h=$('homePage'),pp=$('productPage');if(h)h.hidden=false;if(pp)pp.hidden=true;document.body.dataset.page='home';document.title='VESTEA | Magazin online de haine elegante – creat de Alin J'}
+const CAT_SLUGS={'Rochii':'rochii','Bluze & Cămăși':'bluze-camasi','Tricouri':'tricouri','Pantaloni & Jeans':'pantaloni-jeans','Geci & Paltoane':'geci-paltoane','Ținute & Seturi':'tinute-seturi','Sacouri & Blazere':'sacouri-blazere','Accesorii elegante':'accesorii-elegante'};
+const GEN_SLUGS={'Damă':'dama','Bărbați':'barbati','Copii':'copii'};
+function catRoute(){const c=activeCat==='Toate'?'toate':(CAT_SLUGS[activeCat]||'toate');return '#categorie/'+c+(activeGen!=='Toate'?'?gen='+GEN_SLUGS[activeGen]:'')}
+function setPage(page){const h=$('homePage'),pp=$('productPage');if(h)h.hidden=false;if(pp)pp.hidden=true;document.body.dataset.page=page}
+function updateCatalogHead(){const t=$('catalogTitle'),e=$('catalogEyebrow'),sub=$('catalogSubtitle'),cr=$('catalogCrumb');if(!t)return;
+ const title=activeCat!=='Toate'?activeCat:(activeGen!=='Toate'?activeGen:'Produse');
+ t.textContent=title;
+ e.textContent=activeCat!=='Toate'?'Categorie'+(activeGen!=='Toate'?' • '+activeGen:''):(activeGen!=='Toate'?'Colecție':'Catalog');
+ sub.textContent=activeCat!=='Toate'||activeGen!=='Toate'?'Produsele din '+(activeGen!=='Toate'?activeGen+' • ':'')+title+', cu filtre după culoare, mărime și preț. Apasă pe un produs ca să-l vezi în pagina lui.':'Filtrează pe Damă / Bărbați / Copii, categorie, culoare și mărime — ca într-un magazin online modern.';
+ if(cr)cr.innerHTML=`<button onclick="goHome()">Acasă</button><span>›</span>`+(activeGen!=='Toate'?`<button onclick="setGen('${esc(activeGen)}')">${esc(activeGen)}</button><span>›</span>`:'')+`<span>${esc(title)}</span>`;
+ document.title=title+' | VESTEA — creat de Alin J'}
+function openCatalogPage(replace){setPage('categorie');updateCatalogHead();
+ const route=catRoute();
+ if(location.hash!==route){if(replace)history.replaceState(null,'',route);else history.pushState(null,'',route)}
+ if(!replace)window.scrollTo({top:0,behavior:'auto'})}
+function fromFilters(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('.filters-sidebar'))}
+function goHome(section){if(section){scrollToId(section);return}showHomePage();history.pushState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})}
+const PAGE_IDS=['produse','cont','favorite','blog'];
+const PAGE_TITLES={produse:'Produse',cont:'Contul meu',favorite:'Produse favorite',blog:'Blog'};
+function scrollToId(id){if(PAGE_IDS.includes(id)){if(location.hash==='#'+id){showPage(id)}else location.hash='#'+id;return}
+ const pp=$('productPage');if(pp&&!pp.hidden){showHomePage()}
+ const el=$(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+function showPage(id){setPage(id);document.title=(PAGE_TITLES[id]||'VESTEA')+' | VESTEA — creat de Alin J';
+ if(id==='produse')updateCatalogHead();
+ window.scrollTo({top:0,behavior:'auto'})}
 function catsList(gen){gen=gen||activeGen;const scope=gen==='Toate'?products:products.filter(p=>productGen(p)===gen);return ['Toate',...new Set(scope.map(p=>p.cat))]}
 function genCount(g){return products.filter(p=>productGen(p)===g).length}
 
@@ -854,7 +932,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMobileMenu()
 function renderLeftMenu(){const el=$('leftMenu');if(!el)return;
  const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
  el.innerHTML=cats.map(c=>`<button class="${activeCat===c?'active':''}" onclick="setCat('${esc(c)}')"><span>${esc(c)}</span><span class="left-arrow" aria-hidden="true">›</span></button>`).join('');renderMobileMenu()}
-function setGen(g,cat){activeGen=g;activeCat=cat||'Toate';initFilters();render();if(window.innerWidth<=640&&$('filtersSidebar'))$('filtersSidebar').classList.remove('open');scrollToId('produse')}
+function setGen(g,cat){const inF=fromFilters();activeGen=g;activeCat=cat||'Toate';initFilters();render();if(window.innerWidth<=640&&$('filtersSidebar'))$('filtersSidebar').classList.remove('open');openCatalogPage(inF)}
 function initFilters(){
  const scope=activeGen==='Toate'?products:products.filter(p=>productGen(p)===activeGen);
  if($('gens'))$('gens').innerHTML=['Toate',...GENS].map(g=>`<button class="chip ${g===activeGen?'active':''}" onclick="setGen('${g}')" aria-pressed="${g===activeGen}">${g==='Toate'?'Toate':g} (${g==='Toate'?products.length:genCount(g)})</button>`).join('');
@@ -894,7 +972,7 @@ function closeTopCats(){const panel=$('topCatsPanel'),btn=$('topCatsBtn');if(pan
 function chooseTopCat(c,g){closeTopCats();setCat(c,g)}
 document.addEventListener('click',e=>{const panel=$('topCatsPanel');if(panel&&!panel.hidden&&!e.target.closest('.top-cats-wrap'))closeTopCats()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTopCats()});
-function setCat(c,g){if(g)activeGen=g;if(c&&c!=='Toate'&&activeGen!=='Toate'&&!products.some(p=>productGen(p)===activeGen&&p.cat===c))activeGen='Toate';activeCat=c||'Toate';initFilters();render();if(window.innerWidth<=640)$('filtersSidebar').classList.remove('open');scrollToId('produse')}
+function setCat(c,g){const inF=fromFilters();if(g)activeGen=g;if(c&&c!=='Toate'&&activeGen!=='Toate'&&!products.some(p=>productGen(p)===activeGen&&p.cat===c))activeGen='Toate';activeCat=c||'Toate';initFilters();render();if(window.innerWidth<=640)$('filtersSidebar').classList.remove('open');openCatalogPage(inF)}
 function filtered(){let list=products.filter(p=>(activeGen==='Toate'||productGen(p)===activeGen)&&(activeCat==='Toate'||p.cat===activeCat)&&(!$('color').value||productVariants(p).some(v=>v.color===$('color').value))&&(!$('size').value||p.sizes.includes($('size').value))&&(! $('q').value||(p.name+' '+productGen(p)+' '+p.cat+' '+p.desc).toLowerCase().includes($('q').value.toLowerCase())));
  if($('sort').value==='asc')list.sort((a,b)=>a.price-b.price); if($('sort').value==='desc')list.sort((a,b)=>b.price-a.price); if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ro')); return list}
 function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0}
@@ -930,7 +1008,7 @@ function initPromo(){const track=$('promoTrack');if(!track)return;
  box.addEventListener('click',e=>{if(suppressPromoClick){e.preventDefault();e.stopPropagation();suppressPromoClick=false}},true);
  box.addEventListener('mouseenter',()=>clearInterval(promoTimer));box.addEventListener('mouseleave',restartPromo);
  promoGo(0);restartPromo()}
-function resetFilters(){activeGen='Toate';activeCat='Toate';$('q').value='';$('color').value='';$('size').value='';$('sort').value='';initFilters();render()}
+function resetFilters(){activeGen='Toate';activeCat='Toate';$('q').value='';$('color').value='';$('size').value='';$('sort').value='';initFilters();render();if(document.body.dataset.page==='categorie')openCatalogPage(true)}
 function render(){const list=filtered();$('count').textContent=list.length+' produse afișate'+(activeGen!=='Toate'?' • '+activeGen:'')+(activeCat!=='Toate'?' • '+activeCat:'');
  $('grid').innerHTML=list.length?list.map(p=>{const vi=variantIndexFor(p),v=productVariants(p)[vi];return `<article class="card" data-product-card="${p.id}"><div class="imgwrap">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<img data-card-img loading="lazy" style="filter:${variantFilter(v)}" title="Vezi pagina produsului" onclick="openDetail(${p.id})" src="${esc(variantImgs(v)[0])}" alt="${esc(p.name)} — ${esc(v.color)}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80'"><span class="photo-count">📷 ${variantImgs(v).length} poze</span>${favBtn(p)}</div>
  <div class="body"><span class="gen-label">${esc(productGen(p))}</span><div class="cat">${esc(p.cat)} • <span data-card-color>${esc(v.color)}</span></div><div class="name" title="Vezi pagina produsului" onclick="openDetail(${p.id})">${esc(p.name)}</div><div class="desc">${esc(p.desc)}</div>${variantDots(p,vi)}
@@ -961,7 +1039,7 @@ function renderProductPage(id,variantIdx,scrollTop){const p=products.find(x=>x.i
  const v=vs[detailVariantIdx];detailImgs=variantImgs(v);detailImgIdx=0;
  if(!p.sizes.includes(detailSize))detailSize=p.sizes[Math.min(2,p.sizes.length-1)]||'';
  const stock=(v.stock==null?p.stock:v.stock), d=discount(p), related=products.filter(x=>x.id!==p.id&&productGen(x)===productGen(p)&&x.cat===p.cat).concat(products.filter(x=>x.id!==p.id&&productGen(x)===productGen(p)&&x.cat!==p.cat)).slice(0,4);
- $('homePage').hidden=true;$('productPage').hidden=false;closeAll();
+ $('homePage').hidden=true;$('productPage').hidden=false;document.body.dataset.page='produs';closeAll();
  document.title=p.name+' | VESTEA — creat de Alin J';
  const meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',p.desc+' Cumpără online de la VESTEA, cu livrare rapidă și retur gratuit 30 de zile.');
  $('productPageContent').innerHTML=`
@@ -1008,8 +1086,15 @@ function setDetailSize(size){detailSize=size;document.querySelectorAll('.size-op
 function setDetailQty(d){detailQty=Math.max(1,Math.min(99,detailQty+d));const o=$('detailQtyOut');if(o)o.textContent=detailQty}
 function handleRoute(){const m=location.hash.match(/^#produs\/(\d+)(?:\?culoare=(\d+))?$/);
  if(m){renderProductPage(Number(m[1]),m[2]==null?undefined:Number(m[2]),true);return}
- const wasProduct=$('productPage')&&!$('productPage').hidden;showHomePage();
- if(wasProduct&&location.hash.length>1){const el=$(location.hash.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
+ const cm=location.hash.match(/^#categorie\/([a-z0-9-]+)(?:\?gen=([a-z-]+))?$/);
+ if(cm){activeCat=Object.keys(CAT_SLUGS).find(c=>CAT_SLUGS[c]===cm[1])||'Toate';
+  activeGen=Object.keys(GEN_SLUGS).find(g=>GEN_SLUGS[g]===cm[2])||'Toate';
+  if(activeCat!=='Toate'&&activeGen!=='Toate'&&!products.some(p=>productGen(p)===activeGen&&p.cat===activeCat))activeGen='Toate';
+  initFilters();render();setPage('categorie');updateCatalogHead();window.scrollTo({top:0,behavior:'auto'});return}
+ const page=location.hash.slice(1);
+ if(PAGE_IDS.includes(page)){showPage(page);return}
+ showHomePage();
+ if(location.hash.length>1){const el=$(page);if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
 window.addEventListener('hashchange',handleRoute);
 function addCart(id,size,variantIdx,qty){qty=Math.max(1,Number(qty)||1);const p=products.find(x=>x.id===id);if(!p)return;size=size||p.sizes[Math.min(2,p.sizes.length-1)];
  const vs=productVariants(p);const vi=(variantIdx==null?variantIndexFor(p):variantIdx);const v=vs[vi]||vs[0];
