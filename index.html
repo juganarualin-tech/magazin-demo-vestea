@@ -1970,4 +1970,53 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 </tbody></table><p class="muted">Între două mărimi? Alege mărimea mai mare pentru confort. Retur gratuit 30 de zile.</p></div></div>
 <div id="zoomModal" class="modal-overlay zoom-overlay" hidden onclick="closeZoom()"><img alt="Poza produsului mărită"><button class="modal-close" aria-label="Închide">✕</button></div>
 <script>tickCountdown();document.addEventListener('click',e=>{const b=document.getElementById('searchSuggest');if(b&&!e.target.closest('.header-search'))b.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();closeSizeGuide()}})</script>
+<style>
+#recentSection{margin:34px 0}
+.badge-lowstock{position:absolute;left:10px;bottom:10px;background:#b91c1c;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:3}
+.delivery-est{background:#eef7ee;border:1px solid #bfe3bf;color:#1d5c1d;border-radius:12px;padding:10px 14px;font-weight:700;margin:12px 0}
+.voice-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:17px;cursor:pointer}
+.header-search input{padding-right:40px}
+#exitPopup{position:fixed;inset:0;background:rgba(20,14,8,.55);display:none;align-items:center;justify-content:center;z-index:9999}
+#exitPopup.open{display:flex}
+#exitPopup .box{background:#fdf6ea;border-radius:22px;padding:34px;text-align:center;max-width:380px;margin:16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#exitPopup .code{font-size:30px;font-weight:950;letter-spacing:.12em;color:#a8843f;border:2px dashed #c2a15c;border-radius:14px;padding:10px;margin:14px 0}
+#darkBtn{position:fixed;left:16px;bottom:76px;z-index:900;border:1px solid #e3d2b2;background:#fdf6ea;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+body.dark{background:#171310!important;color:#f3e9d2}
+body.dark header,body.dark footer,body.dark .card,body.dark .benefit,body.dark .home-blog-card,body.dark .filters-sidebar,body.dark .account-card,body.dark .mini-banner,body.dark .blog-box{background:#241d16!important;color:#f3e9d2!important}
+body.dark h1,body.dark h2,body.dark h3,body.dark .card h3,body.dark a{color:#f7ecd4!important}
+body.dark .muted,body.dark p{color:#d8c9ae!important}
+body.dark input,body.dark select,body.dark textarea{background:#2e251b!important;color:#f3e9d2!important;border-color:#57452e!important}
+</style>
+<div id="exitPopup" role="dialog" aria-label="Ofertă specială"><div class="box"><h2>Stai puțin! 🎁</h2><p>Îți oferim <b>-10% reducere</b> la prima comandă.</p><div class="code">VESTEA10</div><p class="muted">Scrie codul în coș, la checkout.</p><button class="btn primary" onclick="document.getElementById('exitPopup').classList.remove('open')">Mulțumesc!</button></div></div>
+<button id="darkBtn" onclick="toggleDark()" aria-label="Mod întunecat">🌙 Dark</button>
+<script>
+function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('cj_dark',document.body.classList.contains('dark')?'1':'')}catch(e){}document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
+try{if(localStorage.getItem('cj_dark'))toggleDark()}catch(e){}
+/* Văzute recent */
+function recentIds(){try{return JSON.parse(localStorage.getItem('cj_recent')||'[]')}catch(e){return[]}}
+function renderRecent(){const home=document.getElementById('homePage');if(!home)return;let sec=document.getElementById('recentSection');
+ const list=recentIds().map(id=>products.find(p=>p.id===id)).filter(Boolean).slice(0,8);
+ if(!list.length){if(sec)sec.remove();return}
+ if(!sec){sec=document.createElement('section');sec.id='recentSection';sec.className='home-carousel';home.appendChild(sec)}
+ sec.innerHTML='<div class="carousel-head"><div><div class="eyebrow">Continuă de unde ai rămas</div><h2>Văzute recent</h2></div></div><div class="product-track">'+list.map(carouselCard).join('')+'</div>';markLowStock()}
+/* Stoc limitat */
+function markLowStock(){document.querySelectorAll('[data-product-card]').forEach(card=>{const p=products.find(x=>x.id==card.dataset.productCard);if(!p)return;const wrap=card.querySelector('.imgwrap');if(!wrap||wrap.querySelector('.badge-lowstock'))return;
+ const st=productVariants(p).reduce((a,v)=>a+(v.stock||0),0);if(st>0&&st<=8){const b=document.createElement('span');b.className='badge-lowstock';b.textContent='🔥 Stoc limitat';wrap.appendChild(b)}})}
+const _rpp=renderProductPage;renderProductPage=function(id,vi,st){_rpp(id,vi,st);
+ try{let r=recentIds().filter(x=>x!==id);r.unshift(id);localStorage.setItem('cj_recent',JSON.stringify(r.slice(0,12)))}catch(e){}
+ const c=document.getElementById('productPageContent');
+ if(c&&!c.querySelector('.delivery-est')){const d=new Date(Date.now()+864e5),d2=new Date(Date.now()+2*864e5);const f=x=>x.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
+  const el=document.createElement('div');el.className='delivery-est';el.textContent='🚚 Comandă azi și primești coletul între '+f(d)+' și '+f(d2)+'.';
+  const perk=c.querySelector('.product-perks')||c.querySelector('.product-actions');if(perk)perk.before(el);else c.appendChild(el)}
+ renderRecent();markLowStock()};
+/* Căutare cu voce */
+(function(){const hs=document.querySelector('.header-search');if(!hs)return;const b=document.createElement('button');b.type='button';b.className='voice-btn';b.textContent='🎤';b.title='Caută cu voce';b.setAttribute('aria-label','Caută cu voce');
+ b.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Căutarea cu voce nu e suportată de acest browser');return}
+  const r=new SR();r.lang='ro-RO';r.onresult=e=>{const t=e.results[0][0].transcript;const inp=document.getElementById('headerSearch');inp.value=t;searchSuggest(t)};r.onerror=()=>toast('Nu am auzit bine, încearcă din nou');r.start();toast('Ascult... spune ce cauți')};
+ hs.appendChild(b)})();
+/* Popup la ieșire */
+document.addEventListener('mouseleave',e=>{if(e.clientY>8)return;try{if(sessionStorage.getItem('cj_exit'))return;sessionStorage.setItem('cj_exit','1')}catch(_){}document.getElementById('exitPopup').classList.add('open')});
+document.getElementById('exitPopup').addEventListener('click',e=>{if(e.target.id==='exitPopup')e.target.classList.remove('open')});
+setTimeout(()=>{renderRecent();markLowStock()},600);
+</script>
 </body></html>
