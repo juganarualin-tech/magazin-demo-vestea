@@ -1893,7 +1893,7 @@ function decrementStockForCart(){cart.forEach(i=>{const p=products.find(x=>x.id=
  p.stock=Math.max(0,(p.stock||0)-i.qty)})}
 function adminGo(id){const box=$('adminBox');if(!box)return;const kids=[...box.children];
  kids.forEach(el=>{el.style.display=''});
- if(id==='adminDashboard'){let seen=false;kids.forEach(el=>{if(el.id==='adminDashboard')seen=true;else if(seen)el.style.display='none'});window.scrollTo({top:0});return}
+ if(id==='adminDashboard'){const st=box.querySelector('.admin-stats');if(st)st.style.display='';let seen=false;kids.forEach(el=>{if(el.id==='adminDashboard')seen=true;else if(seen)el.style.display='none'});window.scrollTo({top:0});return}
  const target=document.getElementById(id);if(!target)return;
  let mode='hide';
  kids.forEach(el=>{
