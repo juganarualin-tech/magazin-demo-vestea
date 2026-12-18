@@ -844,10 +844,47 @@ html{scroll-behavior:auto!important}
 .article-other{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid #ead9bd;border-radius:16px;padding:10px;cursor:pointer;font:inherit;font-weight:600}
 .article-other img{width:84px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 84px}
 @media(max-width:700px){.article-gallery{grid-template-columns:1fr 1fr}.article-others{grid-template-columns:1fr}}
+/* === Recenzii, ghid mărimi, zoom, căutare, WhatsApp, newsletter, countdown (18.12.2026) === */
+.rating{font-size:13px;margin:4px 0 6px;color:#5d4a33}
+.stars{color:#e0a51f;letter-spacing:1px}
+.product-reviews{max-width:1470px;margin:44px auto 0;padding:0 20px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.review-card{background:#fff;border:1px solid #ead9bd;border-radius:16px;padding:18px}
+.review-card p{line-height:1.6;color:#4a3f31}
+.size-guide-btn{background:none;border:0;color:#a96f3f;font-weight:700;cursor:pointer;font:inherit}
+.zoomable{cursor:zoom-in}
+.modal-overlay{position:fixed;inset:0;background:rgba(30,22,14,.62);z-index:200;display:grid;place-items:center;padding:20px}
+.modal-overlay[hidden]{display:none}
+.modal-card{background:#fff;border-radius:20px;padding:26px;max-width:520px;width:100%;position:relative;max-height:90vh;overflow:auto}
+.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid #ead9bd;background:#fdf6ea;cursor:pointer;font-size:15px}
+.size-table{width:100%;border-collapse:collapse;margin:14px 0}
+.size-table th,.size-table td{padding:9px 10px;border-bottom:1px solid #f0e2c8;text-align:left}
+.size-table th{background:#f7e8cf}
+.zoom-overlay img{max-width:min(94vw,900px);max-height:92vh;border-radius:16px;object-fit:contain}
+.header-search{position:relative;flex:0 1 300px;min-width:180px}
+.header-search input{width:100%;padding:10px 14px;border:1px solid #e3d2b2;border-radius:999px;font:inherit;background:#fdf9f1}
+.search-suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid #ead9bd;border-radius:16px;box-shadow:0 18px 44px rgba(60,42,18,.18);overflow:hidden;z-index:120}
+.suggest-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f5ecd9;padding:9px 12px;cursor:pointer;font:inherit}
+.suggest-item:hover{background:#fdf6ea}
+.suggest-item img{width:44px;height:54px;object-fit:cover;border-radius:8px;flex:0 0 44px}
+.suggest-item span{flex:1;display:flex;flex-direction:column}
+.suggest-item small{color:#8a755a}
+.suggest-empty{padding:14px;color:#8a755a}
+.whatsapp-btn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.28);z-index:150}
+.whatsapp-btn svg{width:30px;height:30px}
+.newsletter{max-width:1470px;margin:36px auto 0;padding:26px;background:linear-gradient(135deg,#fdf6ea,#f3e2c2);border-radius:20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;color:#2b2118}
+.newsletter h3{margin:0 0 6px;font-size:24px}
+.newsletter p{margin:0;color:#5d4a33}
+.newsletter form{display:flex;gap:10px;flex-wrap:wrap}
+.newsletter input{padding:12px 16px;border:1px solid #d9c3a5;border-radius:999px;font:inherit;min-width:min(280px,80vw)}
+.newsletter-msg{width:100%;font-weight:700;color:#7a5210}
+.promo-countdown{margin-top:12px;display:inline-block;background:#2b2118;color:#f7e8cf;padding:9px 16px;border-radius:999px;font-weight:700}
+.promo-countdown b{color:#f0cd82;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.reviews-grid{grid-template-columns:1fr}.header-search{flex:1 1 100%;order:3}}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
-<nav><span class="top-cats-wrap"><button class="btn top-cats-btn" id="topCatsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="topCatsPanel" onclick="toggleTopCats(event)">Categorii</button><div class="top-cats-panel" id="topCatsPanel" hidden role="menu" aria-label="Toate categoriile"><h3>Damă • Bărbați • Copii</h3><p>Alege întâi Damă, Bărbați sau Copii, apoi categoria — se deschide direct aici, sus.</p><div class="top-cats-grid" id="topCatsGrid"></div></div></span><button class="btn" onclick="scrollToId('produse')">Produse</button><button class="btn" id="accountBtn" onclick="scrollToId('cont')">Cont</button><button class="btn" onclick="openCart()">Coș<span id="cartCount" hidden>0</span></button></nav></header>
+<div class="header-search"><input id="headerSearch" type="search" placeholder="🔍 Caută produs..." autocomplete="off" oninput="searchSuggest(this.value)" onfocus="searchSuggest(this.value)"><div id="searchSuggest" class="search-suggest" hidden></div></div><nav><span class="top-cats-wrap"><button class="btn top-cats-btn" id="topCatsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="topCatsPanel" onclick="toggleTopCats(event)">Categorii</button><div class="top-cats-panel" id="topCatsPanel" hidden role="menu" aria-label="Toate categoriile"><h3>Damă • Bărbați • Copii</h3><p>Alege întâi Damă, Bărbați sau Copii, apoi categoria — se deschide direct aici, sus.</p><div class="top-cats-grid" id="topCatsGrid"></div></div></span><button class="btn" onclick="scrollToId('produse')">Produse</button><button class="btn" id="accountBtn" onclick="scrollToId('cont')">Cont</button><button class="btn" onclick="openCart()">Coș<span id="cartCount" hidden>0</span></button></nav></header>
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true"><div class="drawer-backdrop" onclick="closeMobileMenu()"></div><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Meniu categorii"><div class="drawer-head"><div class="drawer-logo">VESTEA<small>- creat de Alin J</small></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Închide meniul" onclick="closeMobileMenu()">×</button></div><div class="drawer-list drawer-quick"><button type="button" onclick="mobileGo('produse')"><span>Produse</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="mobileGo('cont')"><span>Cont</span><span class="left-arrow" aria-hidden="true">›</span></button><button type="button" onclick="closeMobileMenu();openCart()"><span>Coș</span><span class="left-arrow" aria-hidden="true">›</span></button></div><div class="drawer-section">Pentru cine?</div><div class="drawer-list drawer-gens" id="drawerGens"></div><div class="drawer-section">Categorii</div><div class="drawer-list" id="drawerCats"></div></aside></div>
 
 
@@ -914,7 +951,7 @@ html{scroll-behavior:auto!important}
 <section class="month-wrap" aria-label="Produsele lunii">
 <div class="month-banner">
 <div class="month-head"><div><span class="month-tag">⭐ Selecția lunii</span><h2>Produsele lunii</h2>
-<p>Patru piese noi, alese pentru sezon: poze reale, culori frumoase și mărimi pentru toată lumea. Stoc limitat în demo — adaugă-le în coș și testează checkout-ul.</p></div>
+<p>Patru piese noi, alese pentru sezon: poze reale, culori frumoase și mărimi pentru toată lumea. Stoc limitat în demo — adaugă-le în coș și testează checkout-ul.</p><div class="promo-countdown">⏰ Reducerea se termină în <b>--:--:--</b></div></div>
 <button class="btn gold" onclick="setCat('Produsele lunii')">Vezi categoria Produsele lunii →</button></div>
 <div class="month-grid" id="monthGrid"></div>
 </div></section>
@@ -1030,6 +1067,7 @@ html{scroll-behavior:auto!important}
 <p style="color:#d8cfbf;line-height:1.7;margin:0">VESTEA — magazin demo<br>Email: <a href="mailto:contact@exemplu.ro" style="display:inline;margin:0">contact@exemplu.ro</a><br>Telefon demo: <a href="tel:+40700000000" style="display:inline;margin:0">0700 000 000</a><br>Program: Luni–Vineri, 09:00–18:00<br>București, România</p>
 <p style="color:#a99f8d;font-size:13px;line-height:1.55">La proiectul real se completează datele firmei clientului: denumire, CUI, Reg. Com., adresă și conturi oficiale.</p></div>
 </div>
+<div class="newsletter"><div><h3>Abonează-te și primești -10%</h3><p>Noutăți, reduceri și sfaturi de stil, o dată pe săptămână. Fără spam.</p></div><form onsubmit="return subscribeNewsletter(event)"><input id="newsletterEmail" type="email" required placeholder="email@exemplu.ro" aria-label="Adresa de email"><button class="btn gold" type="submit">Abonează-te</button></form><p id="newsletterMsg" class="newsletter-msg"></p></div>
 <div class="footer-bottom"><span>© 2026 VESTEA — creat de Alin J. Site de prezentare magazin online.</span><span><a href="https://anpc.ro/" target="_blank" rel="noopener" style="display:inline;margin:0">ANPC</a> • <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" style="display:inline;margin:0">Soluționarea online a litigiilor (SOL)</a></span></div>
 </footer>
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Consimțământ cookie-uri"><p><b>Cookie-uri și date locale.</b> Folosim stocare locală pentru coș, favorite și contul demo, ca magazinul să funcționeze. Detalii în <a href="cookie.html">Politica de cookie-uri</a>.</p><div class="cookie-actions"><button class="btn" onclick="cookieChoice('refuzat')">Refuz</button><button class="btn gold" onclick="cookieChoice('acceptat')">Accept</button></div></div>
@@ -1256,8 +1294,29 @@ function setCat(c,g){const inF=fromFilters();if(c==='Produsele lunii')activeGen=
 function filtered(){let list=products.filter(p=>(activeGen==='Toate'||productGen(p)===activeGen)&&(activeCat==='Toate'||(activeCat==='Produsele lunii'?p.badge==='Produsul lunii':p.cat===activeCat))&&(!$('color').value||productVariants(p).some(v=>v.color===$('color').value))&&(!$('size').value||p.sizes.includes($('size').value))&&(! $('q').value||(p.name+' '+productGen(p)+' '+p.cat+' '+p.desc).toLowerCase().includes($('q').value.toLowerCase())));
  if($('sort').value==='asc')list.sort((a,b)=>a.price-b.price); if($('sort').value==='desc')list.sort((a,b)=>b.price-a.price); if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ro')); return list}
 function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0}
+
+function ratingOf(p){const r=4.5+((p.id*37)%6)/10;const n=38+((p.id*53)%203);return{r:r.toFixed(1).replace('.',','),n}}
+function starsHTML(p){const{r,n}=ratingOf(p);return `<div class="rating" title="Recenzii clienți"><span class="stars">★★★★★</span> <b>${r}</b> <span class="muted">(${n} recenzii)</span></div>`}
+const REVIEW_POOL=[['Maria P.','Calitate foarte bună, arată exact ca în poze. Livrare rapidă, recomand!'],['Andreea D.','Mărimea corespunde perfect, materialul e plăcut. Am mai comandat o dată.'],['Elena M.','Foarte mulțumită, finisaje îngrijite și culoarea e superbă în realitate.'],['Ioana R.','Raport calitate-preț excelent. Returul ar fi fost ușor, dar nu a fost nevoie.'],['Cristina V.','Se așază frumos și e comod toată ziua. Primește complimente mereu.'],['Ana-Maria S.','Ambalaj îngrijit, produs premium. Cu siguranță revin pentru alte piese.']];
+function reviewsHTML(p){const items=[0,1,2].map(i=>REVIEW_POOL[(p.id+i*2)%REVIEW_POOL.length]);
+ return `<section class="product-reviews" aria-label="Recenzii"><div class="eyebrow">Recenzii clienți</div><h2>Ce spun clienții</h2>${starsHTML(p)}<div class="reviews-grid">${items.map(([n,t])=>`<article class="review-card"><div class="stars">★★★★★</div><p>„${t}”</p><b>${n}</b> <span class="muted">• cumpărător verificat</span></article>`).join('')}</div></section>`}
+function openSizeGuide(){document.getElementById('sizeGuideModal').hidden=false}
+function closeSizeGuide(){document.getElementById('sizeGuideModal').hidden=true}
+function zoomImg(src){const z=document.getElementById('zoomModal');z.querySelector('img').src=src;z.hidden=false}
+function closeZoom(){document.getElementById('zoomModal').hidden=true}
+function subscribeNewsletter(ev){ev.preventDefault();const inp=document.getElementById('newsletterEmail');const email=inp.value.trim();if(!email)return false;
+ localStorage.setItem('cj_newsletter',email);document.getElementById('newsletterMsg').textContent='Mulțumim! Codul tău de -10%: VESTEA10';inp.value='';toast('Abonare reușită! Cod -10%: VESTEA10');return false}
+function searchSuggest(q){const box=document.getElementById('searchSuggest');q=String(q||'').trim().toLowerCase();
+ if(q.length<2){box.hidden=true;box.innerHTML='';return}
+ const hits=products.filter(p=>(p.name+' '+p.cat+' '+productGen(p)).toLowerCase().includes(q)).slice(0,6);
+ box.innerHTML=hits.length?hits.map(p=>`<button type="button" class="suggest-item" onclick="document.getElementById('searchSuggest').hidden=true;openDetail(${p.id})"><img src="${p.img}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${esc(p.cat)} • ${esc(productGen(p))}</small></span><b>${money(p.price)}</b></button>`).join(''):'<div class="suggest-empty">Niciun produs găsit</div>';
+ box.hidden=false}
+function tickCountdown(){const now=new Date();const end=new Date(now);end.setHours(23,59,59,999);let d=Math.max(0,Math.floor((end-now)/1000));
+ const h=String(Math.floor(d/3600)).padStart(2,'0'),m=String(Math.floor(d%3600/60)).padStart(2,'0'),sec=String(d%60).padStart(2,'0');
+ document.querySelectorAll('.promo-countdown b').forEach(el=>el.textContent=h+':'+m+':'+sec)}
+setInterval(tickCountdown,1000);
 function carouselCard(p){const d=discount(p);const vi=variantIndexFor(p),v=productVariants(p)[vi];return `<article class="card" data-product-card="${p.id}"><div class="imgwrap">${d?`<span class="badge">-${d}%</span>`:(p.badge?`<span class="badge">${esc(p.badge)}</span>`:'')}<img data-card-img loading="lazy" style="filter:${variantFilter(v)}" title="Vezi pagina produsului" onclick="openDetail(${p.id})" src="${esc(variantImgs(v)[0])}" alt="${esc(p.name)} — ${esc(v.color)}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80'"><span class="photo-count">📷 ${variantImgs(v).length} poze</span>${favBtn(p)}</div>
- <div class="body"><span class="gen-label">${esc(productGen(p))}</span><div class="cat">${esc(p.cat)} • <span data-card-color>${esc(v.color)}</span></div><div class="name" title="Vezi pagina produsului" onclick="openDetail(${p.id})">${esc(p.name)}</div>${variantDots(p,vi)}
+ <div class="body"><span class="gen-label">${esc(productGen(p))}</span><div class="cat">${esc(p.cat)} • <span data-card-color>${esc(v.color)}</span></div><div class="name" title="Vezi pagina produsului" onclick="openDetail(${p.id})">${esc(p.name)}</div>${starsHTML(p)}${variantDots(p,vi)}
  <div class="sizes">${p.sizes.map(s=>`<span class="size">${esc(s)}</span>`).join('')}</div>
  <div class="row"><div><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div></div>
  <div class="row"><button class="btn" onclick="openDetail(${p.id})">Vezi produsul</button><button class="btn primary" onclick="addCart(${p.id})">Adaugă</button></div></div></article>`}
@@ -1291,7 +1350,7 @@ function initPromo(){const track=$('promoTrack');if(!track)return;
 function resetFilters(){activeGen='Toate';activeCat='Toate';$('q').value='';$('color').value='';$('size').value='';$('sort').value='';initFilters();render();if(document.body.dataset.page==='categorie')openCatalogPage(true)}
 function render(){const list=filtered();$('count').textContent=list.length+' produse afișate'+(activeGen!=='Toate'?' • '+activeGen:'')+(activeCat!=='Toate'?' • '+activeCat:'');
  $('grid').innerHTML=list.length?list.map(p=>{const vi=variantIndexFor(p),v=productVariants(p)[vi];return `<article class="card" data-product-card="${p.id}"><div class="imgwrap">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<img data-card-img loading="lazy" style="filter:${variantFilter(v)}" title="Vezi pagina produsului" onclick="openDetail(${p.id})" src="${esc(variantImgs(v)[0])}" alt="${esc(p.name)} — ${esc(v.color)}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80'"><span class="photo-count">📷 ${variantImgs(v).length} poze</span>${favBtn(p)}</div>
- <div class="body"><span class="gen-label">${esc(productGen(p))}</span><div class="cat">${esc(p.cat)} • <span data-card-color>${esc(v.color)}</span></div><div class="name" title="Vezi pagina produsului" onclick="openDetail(${p.id})">${esc(p.name)}</div><div class="desc">${esc(p.desc)}</div>${variantDots(p,vi)}
+ <div class="body"><span class="gen-label">${esc(productGen(p))}</span><div class="cat">${esc(p.cat)} • <span data-card-color>${esc(v.color)}</span></div><div class="name" title="Vezi pagina produsului" onclick="openDetail(${p.id})">${esc(p.name)}</div>${starsHTML(p)}<div class="desc">${esc(p.desc)}</div>${variantDots(p,vi)}
  <div class="sizes">${p.sizes.map(s=>`<span class="size">${esc(s)}</span>`).join('')}</div>
  <div class="row"><div><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><span class="muted">Stoc ${p.stock}</span></div>
  <div class="row"><button class="btn" onclick="openDetail(${p.id})">Vezi produsul</button><button class="btn primary" onclick="addCart(${p.id})">Adaugă în coș</button></div></div></article>`}).join(''):'<p class="muted">Niciun produs găsit. Schimbă filtrele.</p>';
@@ -1326,18 +1385,18 @@ function renderProductPage(id,variantIdx,scrollTop){const p=products.find(x=>x.i
  <button class="btn product-back" onclick="goHome('produse')">← Înapoi la produse</button>
  <nav class="product-breadcrumb" aria-label="Cale produs"><button onclick="goHome()">Acasă</button><span class="sep">›</span><button onclick="setGen('${esc(productGen(p))}')">${esc(productGen(p))}</button><span class="sep">›</span><button onclick="setCat('${esc(p.cat)}','${esc(productGen(p))}')">${esc(p.cat)}</button><span class="sep">›</span><span class="current">${esc(p.name)}</span></nav>
  <div class="product-layout">
-  <div class="product-gallery"><div class="gallery-main">${d?`<span class="badge">-${d}%</span>`:(p.badge?`<span class="badge">${esc(p.badge)}</span>`:'')}<img id="detailMainImg" style="filter:${variantFilter(v)}" src="${esc(detailImgs[0])}" alt="${esc(p.name)} — ${esc(v.color)}, poza 1" onerror="this.src='${FALLBACK_IMG}'"><button class="gallery-nav prev" aria-label="Poza anterioară" onclick="stepDetailImg(-1)">‹</button><button class="gallery-nav next" aria-label="Poza următoare" onclick="stepDetailImg(1)">›</button><span class="gallery-count" id="detailImgCount">1 / ${detailImgs.length}</span></div>
+  <div class="product-gallery"><div class="gallery-main">${d?`<span class="badge">-${d}%</span>`:(p.badge?`<span class="badge">${esc(p.badge)}</span>`:'')}<img id="detailMainImg" class="zoomable" title="Apasă pentru zoom" onclick="zoomImg(this.src)" style="filter:${variantFilter(v)}" src="${esc(detailImgs[0])}" alt="${esc(p.name)} — ${esc(v.color)}, poza 1" onerror="this.src='${FALLBACK_IMG}'"><button class="gallery-nav prev" aria-label="Poza anterioară" onclick="stepDetailImg(-1)">‹</button><button class="gallery-nav next" aria-label="Poza următoare" onclick="stepDetailImg(1)">›</button><span class="gallery-count" id="detailImgCount">1 / ${detailImgs.length}</span></div>
   <div class="gallery-thumbs">${detailImgs.map((src,i)=>`<button class="gallery-thumb${i===0?' active':''}" aria-label="Vezi poza ${i+1}" onclick="setDetailImg(${i})"><img loading="lazy" style="filter:${variantFilter(v)}" src="${esc(src)}" alt="${esc(p.name)} — ${esc(v.color)}, poza ${i+1}" onerror="this.src='${FALLBACK_IMG}'"></button>`).join('')}</div>
   <p class="muted">Galerie ${esc(v.color)}: ${detailImgs.length} poze — apasă pe miniaturi sau pe săgeți. Schimbă culoarea și se schimbă pozele aceluiași produs.</p></div>
   <div class="product-info">
    <div class="cat">${esc(productGen(p))} • ${esc(p.cat)}${p.badge?' • '+esc(p.badge):''}</div>
-   <h1 tabindex="-1" id="productTitle">${esc(p.name)}</h1>
+   <h1 tabindex="-1" id="productTitle">${esc(p.name)}</h1>${starsHTML(p)}
    <div class="product-code">Cod produs: VST-${String(p.id).padStart(3,'0')} &nbsp;•&nbsp; ${vs.length} culori &nbsp;•&nbsp; ${detailImgs.length} poze</div>
    <p class="product-short">${esc(p.desc)}</p>
    <div class="product-price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span><span class="product-save">Economisești ${money(p.old-p.price)}</span>`:''}</div>
    <div class="product-field"><div class="product-field-label"><span style="color:#241d16;font-weight:950">Culoare</span><span>${esc(v.color)}</span></div>
    <div class="detail-variants" role="group" aria-label="Alege culoarea">${vs.map((x,i)=>`<button type="button" class="detail-variant${i===detailVariantIdx?' active':''}" aria-pressed="${i===detailVariantIdx}" onclick="setDetailVariant(${i})"><i style="background:${COLOR_HEX[x.color]||'#d9c3a5'}"></i>${esc(x.color)}</button>`).join('')}</div></div>
-   <div class="product-field"><div class="product-field-label"><span style="color:#241d16;font-weight:950">Mărime</span><span>Alege mărimea potrivită</span></div>
+   <div class="product-field"><div class="product-field-label"><span style="color:#241d16;font-weight:950">Mărime</span><button type="button" class="size-guide-btn" onclick="openSizeGuide()">📏 Ghid de mărimi</button></div>
    <div class="size-options" role="group" aria-label="Alege mărimea">${p.sizes.map(sz=>`<button type="button" class="size-option${sz===detailSize?' active':''}" aria-pressed="${sz===detailSize}" onclick="setDetailSize('${esc(sz)}')">${esc(sz)}</button>`).join('')}</div>
    <div class="stock-line ${stock<=0?'out':stock<=shopCfg.lowStock?'low':''}">${stock<=0?'Momentan epuizat pe culoarea '+esc(v.color):stock<=shopCfg.lowStock?'Stoc limitat: doar '+stock+' bucăți pe culoarea '+esc(v.color):'În stoc: '+stock+' bucăți pe culoarea '+esc(v.color)}</div></div>
    <div class="product-actions"><div class="qty-stepper" aria-label="Cantitate"><button type="button" aria-label="Scade cantitatea" onclick="setDetailQty(-1)">−</button><output id="detailQtyOut">${detailQty}</output><button type="button" aria-label="Crește cantitatea" onclick="setDetailQty(1)">+</button></div>
@@ -1357,7 +1416,7 @@ function renderProductPage(id,variantIdx,scrollTop){const p=products.find(x=>x.i
    </div>
   </div>
  </div>
- <section class="product-related" aria-label="Produse similare"><div class="eyebrow">S-ar putea să-ți placă</div><h2>Produse similare</h2><p class="muted">Alte piese din aceeași categorie sau din colecția VESTEA.</p><div class="related-grid">${related.map(carouselCard).join('')}</div></section>`;
+ ${reviewsHTML(p)}<section class="product-related" aria-label="Produse similare"><div class="eyebrow">Produse similare</div><h2>Ți-ar mai plăcea și…</h2><p class="muted">Alte piese din aceeași categorie sau din colecția VESTEA.</p><div class="related-grid">${related.map(carouselCard).join('')}</div></section>`;
  if(scrollTop!==false)window.scrollTo({top:0,behavior:'auto'})}
 function setDetailVariant(idx){if(detailProductId==null)return;const route=productRoute(detailProductId,idx);
  if(location.hash===route)renderProductPage(detailProductId,idx,false);else history.replaceState(null,'',route),renderProductPage(detailProductId,idx,false);
@@ -1848,4 +1907,19 @@ async function installVestea(){
 }
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 </script>
+
+<a class="whatsapp-btn" href="https://wa.me/40712345678?text=Bun%C4%83!%20Am%20o%20%C3%AEntrebare%20despre%20un%20produs%20VESTEA." target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" title="Scrie-ne pe WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+<div id="sizeGuideModal" class="modal-overlay" hidden onclick="if(event.target===this)closeSizeGuide()"><div class="modal-card" role="dialog" aria-label="Ghid de mărimi">
+<button class="modal-close" onclick="closeSizeGuide()" aria-label="Închide">✕</button><h3>📏 Ghid de mărimi</h3>
+<p class="muted">Măsoară bustul, talia și șoldurile în centimetri, apoi alege mărimea din tabel.</p>
+<table class="size-table"><thead><tr><th>Mărime</th><th>Bust</th><th>Talie</th><th>Șolduri</th></tr></thead><tbody>
+<tr><td>XS</td><td>80–84</td><td>62–66</td><td>88–92</td></tr>
+<tr><td>S</td><td>85–89</td><td>67–71</td><td>93–97</td></tr>
+<tr><td>M</td><td>90–94</td><td>72–76</td><td>98–102</td></tr>
+<tr><td>L</td><td>95–100</td><td>77–82</td><td>103–108</td></tr>
+<tr><td>XL</td><td>101–107</td><td>83–89</td><td>109–115</td></tr>
+<tr><td>XXL</td><td>108–115</td><td>90–97</td><td>116–123</td></tr>
+</tbody></table><p class="muted">Între două mărimi? Alege mărimea mai mare pentru confort. Retur gratuit 30 de zile.</p></div></div>
+<div id="zoomModal" class="modal-overlay zoom-overlay" hidden onclick="closeZoom()"><img alt="Poza produsului mărită"><button class="modal-close" aria-label="Închide">✕</button></div>
+<script>tickCountdown();document.addEventListener('click',e=>{const b=document.getElementById('searchSuggest');if(b&&!e.target.closest('.header-search'))b.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeZoom();closeSizeGuide()}})</script>
 </body></html>

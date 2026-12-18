@@ -157,3 +157,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Inversate pozițiile: Tricou alb casual premium în locul Ținutei chic cu pantaloni dungați în carusel.
 - Footer: eliminat Card/ramburs; Livrare + Retur pe un rând, Plată sigură pe toată lățimea dedesubt.
 - Fiecare articol blog are pagina lui separată: poză mare, descriere extinsă, poze din magazin pe tema articolului și alte articole.
+- Recenzii cu stele pe carduri + recenzii scrise în pagina produsului; ghid de mărimi cu tabel; produse similare „Ți-ar mai plăcea și…”; zoom pe poza produsului; căutare în header cu sugestii (poză+preț); buton WhatsApp plutitor; newsletter -10% în footer; countdown promoție la Produsele lunii.
