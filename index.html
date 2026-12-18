@@ -924,6 +924,7 @@ html{scroll-behavior:auto!important}
 .size-chip.active{background:linear-gradient(135deg,#e9d6b4,#d3b483);color:#2b2118}
 .btn.gold{background:linear-gradient(135deg,#e9d6b4,#d3b483);color:#2b2118;border-color:#c2a15c}
 .filters-sidebar{position:static!important}
+.logo-header,.logo-header *{cursor:pointer!important}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1712,22 +1713,24 @@ function renderAccount(){const area=$('accountArea');if(!area)return;const c=cur
  area.innerHTML=`<div class="eyebrow">Cont client</div><h2 style="font-size:34px">${accountTab==='login'?'Intră în cont':'Creează cont gratuit'}</h2>
  <div class="account-tabs"><button class="btn ${accountTab==='login'?'active':''}" onclick="setAccountTab('login')">Login</button><button class="btn ${accountTab==='register'?'active':''}" onclick="setAccountTab('register')">Înregistrare</button></div>
  ${accountTab==='login'?`<form class="account-form" onsubmit="loginCustomer(event)">
- <label>Email<input id="liEmail" type="email" required autocomplete="email" placeholder="email@exemplu.ro"></label>
+ <label>Email sau utilizator<input id="liEmail" type="text" required autocomplete="username" placeholder="email@exemplu.ro sau utilizator"></label>
  <label>Parolă<input id="liPass" type="password" required autocomplete="current-password" placeholder="Parola ta"></label>
  <div id="liErr"></div><button class="btn primary">Intră în cont</button>
- <p class="muted">Nu ai cont? <a href="#cont" onclick="setAccountTab('register');return false">Creează cont gratuit</a> • Demo: client@demo.ro / demo123</p></form>`
+ <p class="muted">Nu ai cont? <a href="#cont" onclick="setAccountTab('register');return false">Creează cont gratuit</a> • Demo: client@demo.ro / demo123 sau utilizator vestea_demo / vestea_demo</p></form>`
  :`<form class="account-form" onsubmit="registerCustomer(event)">
  <div class="form-2"><label>Nume complet<input id="rgName" required autocomplete="name" placeholder="Numele tău"></label><label>Telefon<input id="rgPhone" autocomplete="tel" placeholder="07xx xxx xxx"></label></div>
  <label>Email<input id="rgEmail" type="email" required autocomplete="email" placeholder="email@exemplu.ro"></label>
+ <label>Utilizator (pentru login fără email)<input id="rgUser" autocomplete="username" placeholder="ex: alin_samson"></label>
  <label>Adresă livrare<textarea id="rgAddr" placeholder="Strada, număr, oraș, județ"></textarea></label>
  <div class="form-2"><label>Parolă<input id="rgPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Minim 6 caractere"></label><label>Confirmă parola<input id="rgPass2" type="password" required autocomplete="new-password"></label></div>
  <label style="font-weight:500"><span><input type="checkbox" required style="width:auto"> Accept <a href="termeni.html">Termenii și condițiile</a> și <a href="confidentialitate-gdpr.html">Politica de confidențialitate (GDPR)</a>.</span></label>
  <div id="rgErr"></div><button class="btn primary">Creează contul</button></form>`}`;
  renderFavorites()}
-function loginCustomer(e){e.preventDefault();const email=$('liEmail').value.trim().toLowerCase(),pass=$('liPass').value;
- const c=customers.find(x=>x.email===email);
- if(!c||c.pass!==passHash(pass)){$('liErr').innerHTML='<div class="err">Email sau parolă greșite. Verifică datele sau creează cont gratuit.</div>';return}
- currentCustomerEmail=email;localStorage.setItem('cj_customer_session',email);
+function loginCustomer(e){e.preventDefault();let email=$('liEmail').value.trim().toLowerCase();const pass=$('liPass').value;
+ if(email==='vestea_demo'&&pass==='vestea_demo')email='client@demo.ro';
+ const c=customers.find(x=>x.email===email||(x.username&&x.username.toLowerCase()===email)||x.email.split('@')[0]===email);
+ if(!c||c.pass!==passHash(pass)){$('liErr').innerHTML='<div class="err">Email/utilizator sau parolă greșite. Verifică datele sau creează cont gratuit.</div>';return}
+ email=c.email;currentCustomerEmail=email;localStorage.setItem('cj_customer_session',email);
  const guest=JSON.parse(localStorage.getItem('cj_favorites_guest')||'[]');
  if(guest.length)saveFavorites([...favorites(),...guest]);
  renderAccount();render();renderCarousels();toast('Bine ai venit, '+c.name+'!')}
@@ -1735,7 +1738,7 @@ function registerCustomer(e){e.preventDefault();const email=$('rgEmail').value.t
  if(customers.some(c=>c.email===email)){$('rgErr').innerHTML='<div class="err">Există deja un cont cu acest email. Intră în cont (Login).</div>';return}
  if($('rgPass').value.length<6){$('rgErr').innerHTML='<div class="err">Parola trebuie să aibă minim 6 caractere.</div>';return}
  if($('rgPass').value!==$('rgPass2').value){$('rgErr').innerHTML='<div class="err">Parolele nu coincid.</div>';return}
- const c={name:$('rgName').value.trim(),email,phone:$('rgPhone').value.trim(),address:$('rgAddr').value.trim(),pass:passHash($('rgPass').value),created:new Date().toISOString().slice(0,10)};
+ const c={name:$('rgName').value.trim(),username:($('rgUser')?$('rgUser').value.trim().toLowerCase():'')||email.split('@')[0],email,phone:$('rgPhone').value.trim(),address:$('rgAddr').value.trim(),pass:passHash($('rgPass').value),created:new Date().toISOString().slice(0,10)};
  customers.push(c);saveCustomers();currentCustomerEmail=email;localStorage.setItem('cj_customer_session',email);
  const guest=JSON.parse(localStorage.getItem('cj_favorites_guest')||'[]');if(guest.length)saveFavorites(guest);
  renderAccount();render();renderCarousels();toast('Cont creat. Bine ai venit, '+c.name+'!')}
