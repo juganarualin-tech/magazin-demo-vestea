@@ -134,3 +134,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Pe homepage, după rândul de categorii, e secțiunea „Articole de stil” cu toate cele 6 articole de blog; fiecare deschide pagina separată Blog.
 - Categoria Geci are acum o geacă groasă de iarnă (puffer camel, în zăpadă), conform titlului „de sezon, călduroase”. Tricouri (categoria și produsul cu tricou alb) au model nou, bărbat caucazian, tricoul văzut întreg.
 - „Produsele lunii” e categorie specială: butonul din secțiune deschide pagina separată #categorie/produsele-lunii, doar cu cele 4 produse ale lunii, cu titlu, breadcrumb și filtre.
+- „- creat de Alin J” din logo e centrat vertical pe mijlocul textului VESTEA, puțin mai sus decât înainte.
