@@ -2133,7 +2133,7 @@ function saveBlogArticle(e){e.preventDefault();const a=blogArticles();const idx=
  if(idx!=='')a[idx]=x;else a.unshift(x);saveBlogArticles(a);e.target.reset();document.getElementById('baIdx').value='';toast('Articol salvat')}
 const _enhanceBlog=setInterval(()=>{const nav=document.querySelector('.admin-nav');const box=document.getElementById('adminBox');
  if(nav&&box&&!document.getElementById('admin-blog')){
-  const b=document.createElement('button');b.className='btn';b.textContent='Blog';b.onclick=()=>adminGo('admin-blog');nav.appendChild(b);
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='Blog';b.onclick=()=>adminGo('admin-blog');nav.appendChild(b);
   const sec=document.createElement('div');sec.id='admin-blog';sec.innerHTML=`<h3>Blog — articole</h3><form onsubmit="saveBlogArticle(event)"><input type="hidden" id="baIdx"><label>Titlu articol<input id="baTitle" required></label><label>Categorie<input id="baCat" placeholder="Ex: Rochii elegante"></label><label>Descriere<textarea id="baDesc" required></textarea></label><label>Poză (link)<input id="baImg" placeholder="https://..."></label><button class="btn primary">Salvează articolul</button></form><div id="blogAdminList"></div>`;
   box.appendChild(sec);renderBlogAdminList();adminGo('adminDashboard')}},800);
 document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('cj_blog_articles'))renderBlogCards()});
