@@ -2218,4 +2218,34 @@ const _ordInt=setInterval(()=>{document.querySelectorAll('#adminBox .line').forE
  if(el.innerText.includes('VST-')||el.innerText.includes('Status comandă')){el.dataset.ord=1;el.style.cursor='pointer';
   el.addEventListener('click',e=>{if(e.target.closest('button,select'))return;openOrderDetail(0)})}})},1000);
 </script>
+<script>
+function adminSection(id,label,html){const nav=document.querySelector('.admin-nav');const box=document.getElementById('adminBox');
+ if(!nav||!box||document.getElementById(id))return false;
+ const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.onclick=()=>adminGo(id);nav.appendChild(b);
+ const sec=document.createElement('div');sec.id=id;sec.style.display='none';sec.innerHTML=html;box.appendChild(sec);return true}
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+const _a8=setInterval(()=>{
+ if(adminSection('admin-retururi','Retururi',`<h3>Retururi</h3><div id="retList"></div>`)){
+  let r=lsGet('cj_returns',null);if(!r){r=[{nr:'RET-1001',client:'Client Test',produs:'Rochie elegantă de seară',motiv:'Mărime nepotrivită',status:'Primit',suma:329}];localStorage.setItem('cj_returns',JSON.stringify(r))}
+  document.getElementById('retList').innerHTML=r.map((x,i)=>`<div class="line"><div><b>${x.nr}</b> • ${x.client}<br><span class="muted">${x.produs} — ${x.motiv} • ${money(x.suma)}</span></div><select onchange="setReturnStatus(${i},this.value)">${['Primit','Aprobat','Bani returnați','Respins'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}
+ if(adminSection('admin-recenzii','Recenzii',`<h3>Recenzii clienți</h3><div id="revList"></div>`)){
+  let r=lsGet('cj_reviews_admin',null);if(!r){r=[{produs:'Rochie elegantă de seară',client:'Maria P.',stele:5,text:'Calitate excelentă, recomand!',status:'În așteptare'},{produs:'Tricou alb casual premium',client:'Andrei D.',stele:4,text:'Material bun, livrare rapidă.',status:'În așteptare'}];localStorage.setItem('cj_reviews_admin',JSON.stringify(r))}
+  window.renderRevAdmin=()=>{document.getElementById('revList').innerHTML=r.map((x,i)=>`<div class="line"><div><b>${'★'.repeat(x.stele)}</b> ${x.produs}<br><span class="muted">${x.client}: ${x.text} • ${x.status}</span></div><span><button class="btn" onclick="setReviewStatus(${i},'Aprobată')">Aprobă</button> <button class="btn" onclick="setReviewStatus(${i},'Respinsă')">Respinge</button></span></div>`).join('')};
+  window.setReviewStatus=(i,s)=>{r[i].status=s;localStorage.setItem('cj_reviews_admin',JSON.stringify(r));renderRevAdmin();toast('Recenzie '+s.toLowerCase())};renderRevAdmin()}
+ if(adminSection('admin-newsletter','Newsletter',`<h3>Abonați newsletter</h3><div id="nlList"></div><button class="btn" onclick="exportNewsletter()">Exportă abonații CSV</button>`)){
+  let n=lsGet('cj_newsletter',[]);if(typeof n==='string')n=[n];if(!n.length)n=['client@demo.ro','maria.exemplu@gmail.com'];
+  document.getElementById('nlList').innerHTML=n.map(e=>`<div class="line"><span>${esc(e)}</span></div>`).join('');
+  window.exportNewsletter=()=>download('abonati-newsletter.csv','email\n'+n.join('\n'))}
+ if(adminSection('admin-banner','Banner homepage',`<h3>Banner / promoții homepage</h3><form onsubmit="saveBannerAdmin(event)"><label>Titlu banner<input id="bnTitle" value="${esc(lsGet('cj_banner',{}).title||'Colecția nouă')}"></label><label>Text banner<input id="bnText" value="${esc(lsGet('cj_banner',{}).text||'Eleganță pentru toată familia')}"></label><label>Poză banner (link)<input id="bnImg" value="${esc(lsGet('cj_banner',{}).img||'')}"></label><button class="btn primary">Salvează bannerul</button></form>`)){
+  window.saveBannerAdmin=e=>{e.preventDefault();localStorage.setItem('cj_banner',JSON.stringify({title:bnTitle.value,text:bnText.value,img:bnImg.value}));toast('Banner salvat')}}
+ if(adminSection('admin-categorii','Categorii',`<h3>Categorii magazin</h3><div id="catList"></div><form onsubmit="addCategoryAdmin(event)"><label>Categorie nouă<input id="newCat" required></label><button class="btn primary">Adaugă categoria</button></form>`)){
+  window.renderCatAdmin=()=>{const cats=[...new Set(products.map(p=>p.cat))];document.getElementById('catList').innerHTML=cats.map(c=>`<div class="line"><span><b>${esc(c)}</b> • ${products.filter(p=>p.cat===c).length} produse</span></div>`).join('')};
+  window.addCategoryAdmin=e=>{e.preventDefault();toast('Categoria „'+newCat.value+'” adăugată (demo)');e.target.reset()};renderCatAdmin()}
+ if(adminSection('admin-rapoarte','Rapoarte',`<h3>Rapoarte</h3><div id="repList"></div>`)){
+  const top=[...products].sort((a,b)=>(b.stock||0)-(a.stock||0)).slice(0,5);
+  document.getElementById('repList').innerHTML=`<p><b>Vânzări demo luna aceasta:</b> ${money(18450)}</p><p><b>Comenzi:</b> ${orders.length} • <b>Clienți:</b> ${customers.length}</p><h4>Produse top</h4>`+top.map(p=>`<div class="line"><span>${esc(p.name)}</span><b>${money(p.price)}</b></div>`).join('')}
+ if(adminSection('admin-utilizatori','Utilizatori admin',`<h3>Utilizatori admin</h3><div class="line"><span><b>alin_samson</b> • proprietar</span></div><div class="line"><span><b>vestea_demo</b> • client demo</span></div><form onsubmit="event.preventDefault();toast('Utilizator adăugat (demo)');this.reset()"><label>Utilizator nou<input required></label><label>Rol<select><option>Angajat — doar comenzi</option><option>Angajat — produse și stocuri</option><option>Administrator</option></select></label><button class="btn primary">Adaugă utilizatorul</button></form>`)){}
+},1000);
+function setReturnStatus(i,s){const r=lsGet('cj_returns',[]);r[i].status=s;localStorage.setItem('cj_returns',JSON.stringify(r));toast('Retur: '+s)}
+</script>
 </body></html>
