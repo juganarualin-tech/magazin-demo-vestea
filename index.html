@@ -1093,11 +1093,11 @@ function scrollToId(id){if(id==='produse'){activeCat='Toate';activeGen='Toate';i
 function showPage(id){setPage(id);document.title=(PAGE_TITLES[id]||'VESTEA')+' | VESTEA — creat de Alin J';
  if(id==='produse')updateCatalogHead();
  window.scrollTo({top:0,behavior:'auto'})}
-function catsList(gen){gen=gen||activeGen;const scope=gen==='Toate'?products:products.filter(p=>productGen(p)===gen);return ['Toate',...new Set(scope.map(p=>p.cat))]}
+function catsList(gen){gen=gen||activeGen;const scope=gen==='Toate'?products:products.filter(p=>productGen(p)===gen);const ord=['Tricouri','Rochii','Bluze & Cămăși','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];return ['Toate',...ord.filter(c=>scope.some(p=>p.cat===c)),...new Set(scope.map(p=>p.cat).filter(c=>!ord.includes(c)))]}
 function genCount(g){return products.filter(p=>productGen(p)===g).length}
 
 function renderMobileMenu(){
- const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
+ const cats=['Tricouri','Rochii','Bluze & Cămăși','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
  const dc=$('drawerCats'),dg=$('drawerGens');if(!dc||!dg)return;
  dg.innerHTML=['Toate',...GENS].map(g=>`<button type="button" class="${g==='Toate'?'all ':''}${activeGen===g?'active':''}" onclick="chooseMobileGen('${g}')"><span>${g}</span></button>`).join('');
  dc.innerHTML=`<button type="button" class="${activeCat==='Toate'?'active':''}" onclick="chooseMobileCat('Toate')"><span>Toate categoriile</span><span class="drawer-count">${products.length}</span><span class="left-arrow" aria-hidden="true">›</span></button>`
@@ -1119,7 +1119,7 @@ function mobileGo(id){closeMobileMenu();scrollToId(id)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
 window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMobileMenu()});
 function renderLeftMenu(){const el=$('leftMenu');if(!el)return;
- const cats=['Rochii','Bluze & Cămăși','Tricouri','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
+ const cats=['Tricouri','Rochii','Bluze & Cămăși','Pantaloni & Jeans','Geci & Paltoane','Ținute & Seturi','Sacouri & Blazere','Accesorii elegante'];
  el.innerHTML=cats.map(c=>`<button class="${activeCat===c?'active':''}" onclick="setCat('${esc(c)}')"><span>${esc(c)}</span><span class="left-arrow" aria-hidden="true">›</span></button>`).join('');renderMobileMenu()}
 function setGen(g,cat){const inF=fromFilters();activeGen=g;activeCat=cat||'Toate';initFilters();render();if(window.innerWidth<=640&&$('filtersSidebar'))$('filtersSidebar').classList.remove('open');openCatalogPage(inF)}
 function initFilters(){
