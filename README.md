@@ -145,3 +145,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Casetă Blog clicabilă sub meniul Categorii (umple golul), deschide pagina Blog cu toate articolele. Săgeți carousel mai mari, buton rotund modern, centrate.
 - Bannerul „Eleganță pentru toată familia” deschis la culoare (cream/auriu), mai atractiv.
 - Ordine categorii: Tricouri, Rochii, Bluze & Cămăși, apoi celelalte (meniu, mobil, filtre).
+- Panoul din stânga la Cont client: fundal crem mai închis în loc de maro, text închis.
