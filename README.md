@@ -169,3 +169,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Adăugate câte 4 produse noi în fiecare dintre cele 8 categorii (32 total, acum 112), poze generate și verificate să coincidă cu titlurile/culorile. Login cu utilizator reparat.
 - Pe homepage, secțiunea Articole de stil arată doar 3 articole (toate 6 rămân pe pagina Blog).
 - „Sub 200 lei”: produse rearanjate amestecat pe categorii, nu după preț crescător.
+- Poze înlocuite/verificate: geacă roz fetițe (doar ea), tricou alb bărbați, rochie crem croșetată, tricou verde damă, palton camel bărbați, geantă neagră — titluri aliniate cu pozele.
