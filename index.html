@@ -986,6 +986,13 @@ body.admin-page header,body.admin-page main,body.admin-page footer,body.admin-pa
 .newsletter{max-width:640px!important}
 body.admin-page #adminBox:has(.admin-login){padding-left:24px!important;max-width:560px!important;margin:60px auto!important}
 .newsletter{max-width:520px!important;flex-direction:column!important;align-items:center!important;text-align:center}.newsletter form{align-items:center}
+.admin-charts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.chart-card{background:#fdf6ea;border:1px solid #e8d5ae;border-radius:18px;padding:18px}
+.chart-row{display:grid;grid-template-columns:130px 1fr 30px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.chart-track{height:14px;background:#efe0c2;border-radius:999px;overflow:hidden}
+.chart-track i{display:block;height:100%;background:linear-gradient(90deg,#c2a15c,#8a6a2f);border-radius:999px}
+.chart-track.gold i{background:linear-gradient(90deg,#2b2118,#6b4e2e)}
+@media(max-width:800px){.admin-charts{grid-template-columns:1fr}}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1856,7 +1863,18 @@ function decrementStockForCart(){cart.forEach(i=>{const p=products.find(x=>x.id=
  const vs=productVariants(p);const v=vs.find(x=>x.color===(i.color||p.color))||vs[0];
  if(v)v.stock=Math.max(0,(v.stock||0)-i.qty);
  p.stock=Math.max(0,(p.stock||0)-i.qty)})}
-function adminGo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function adminGo(id){const box=$('adminBox');if(!box)return;const kids=[...box.children];
+ kids.forEach(el=>{el.style.display=''});
+ if(id==='adminDashboard'){let seen=false;kids.forEach(el=>{if(el.id==='adminDashboard')seen=true;else if(seen)el.style.display='none'});window.scrollTo({top:0});return}
+ const target=document.getElementById(id);if(!target)return;
+ let mode='hide';
+ kids.forEach(el=>{
+   if(el.classList&&el.classList.contains('row')){el.style.display='';return}
+   if(el.id==='adminDashboard'){el.style.display='';const st=el.querySelector('.admin-stats');if(st)st.style.display='none';return}
+   if(el===target||el.contains(target))mode='show';
+   else if(mode==='show'&&(el.tagName==='H3'||el.querySelector&&el.querySelector(':scope > h3')))mode='hide';
+   el.style.display=mode==='show'?'':'none'});
+ window.scrollTo({top:0})}
 function variantStockTotal(p){return productVariants(p).reduce((a,v)=>a+(v.stock||0),0)}
 function stockBadge(n){return n<=0?'<span class="badge-out">Epuizat</span>':n<=shopCfg.lowStock?'<span class="badge-low">Stoc scăzut</span>':'<span class="badge-ok">În stoc</span>'}
 function adminStatsHTML(){const totalStock=products.reduce((a,p)=>a+variantStockTotal(p),0);
@@ -1873,7 +1891,16 @@ function adminStatsHTML(){const totalStock=products.reduce((a,p)=>a+variantStock
   +card(money(revenue),'Venit comenzi demo','admin-comenzi')
   +card(customers.length,'Clienți înregistrați','admin-clienti')
   +card(activeCoupons+' / '+coupons.length,'Cupoane active / total','admin-cupoane')
-  +card([...new Set(products.map(p=>p.cat))].length,'Categorii','admin-produse-lista')}
+  +card([...new Set(products.map(p=>p.cat))].length,'Categorii','admin-produse-lista')
+  +adminChartsHTML()}
+
+function adminChartsHTML(){const cats={};products.forEach(p=>cats[p.cat]=(cats[p.cat]||0)+1);
+ const max=Math.max(...Object.values(cats),1);
+ const bars=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="chart-row"><span>${esc(c)}</span><div class="chart-track"><i style="width:${Math.round(n/max*100)}%"></i></div><b>${n}</b></div>`).join('');
+ const gens=['Damă','Bărbați','Copii'].map(g=>[g,products.filter(p=>productGen(p)===g).length]);
+ const gmax=Math.max(...gens.map(x=>x[1]),1);
+ const gbars=gens.map(([g,n])=>`<div class="chart-row"><span>${g}</span><div class="chart-track gold"><i style="width:${Math.round(n/gmax*100)}%"></i></div><b>${n}</b></div>`).join('');
+ return `<div class="admin-charts"><div class="chart-card"><h4>Produse pe categorii</h4>${bars}</div><div class="chart-card"><h4>Produse pe gen</h4>${gbars}</div></div>`}
 function renderAdminStats(){const el=$('adminStats');if(el)el.innerHTML=adminStatsHTML()}
 function renderStockTable(){const body=$('stockTableBody');if(!body)return;
  const q=($('stockSearch')?$('stockSearch').value:'').toLowerCase().trim();
