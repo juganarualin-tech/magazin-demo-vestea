@@ -161,3 +161,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Mobil/tabletă verificate cu capturi reale (390px/834px): header cu căutare pe rând separat pe mobil, produse 2 pe rând mobil / 3 tabletă, banner fără goluri, newsletter stivuit, WhatsApp ridicat peste bannerul cookie.
 - Eliminată caseta „Eleganță pentru fiecare zi” de pe homepage (desktop, mobil, tabletă). Banner cookie mai îngust/subtil pe mobil.
 - Header: Favorite (cu număr) în loc de Categorii. Coșul se închide la click pe partea din stânga (fundal).
+- Filtre: butoane mai frumoase, crem închis în loc de maro peste tot; meniul de filtre din stânga nu mai e lipit, rămâne în urmă la derulare (headerul rămâne sus).
