@@ -1364,7 +1364,9 @@ function carouselCard(p){const d=discount(p);const vi=variantIndexFor(p),v=produ
 function renderCarousels(){
  const sale=[...products].filter(p=>discount(p)>0).sort((a,b)=>discount(b)-discount(a)||a.price-b.price).slice(0,12);
  const fresh=[...products].filter(p=>p.badge==='Nou').concat(products.filter(p=>p.badge!=='Nou')).slice(0,12);
- const budget=[...products].filter(p=>p.price<200).sort((a,b)=>a.price-b.price).slice(0,12);
+ const budgetPool=[...products].filter(p=>p.price<200).sort((a,b)=>b.price-a.price);
+ const budget=[];const byCat={};budgetPool.forEach(p=>{(byCat[p.cat]=byCat[p.cat]||[]).push(p)});
+ let added=true;while(added&&budget.length<12){added=false;for(const c of Object.keys(byCat)){if(byCat[c].length&&budget.length<12){budget.push(byCat[c].shift());added=true}}}
  const top=[...products].filter(p=>p.badge==='Produsul lunii'||p.badge==='Elegant'||discount(p)>0).concat(products).filter((p,i,a)=>a.indexOf(p)===i).slice(0,12);
  if($('topTrack'))$('topTrack').innerHTML=top.map(carouselCard).join('');
  if($('saleTrack'))$('saleTrack').innerHTML=sale.map(carouselCard).join('');
