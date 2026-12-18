@@ -2186,4 +2186,8 @@ function markPickChips(){const c=document.getElementById('pColor')?.value;docume
  const a=(document.getElementById('pSizes')?.value||'').split(',').map(v=>v.trim());
  document.querySelectorAll('#sizeChips .chip').forEach(b=>b.classList.toggle('active',a.includes(b.textContent)))}
 </script>
+<script>
+if(!orders.length){orders=[{nr:'VST-1001',date:new Date().toLocaleString('ro-RO'),name:'Client Test',firstName:'Client',lastName:'Test',email:'client@demo.ro',phone:'0712 345 678',addr:'Str. Florilor 10, Bl. A, Sc. 1, Et. 2, Ap. 5, București',deliveryMethod:'Curier',pay:'Ramburs',status:'Nouă',subtotal:329,discount:0,ship:0,total:329,items:[{id:1,name:'Rochie elegantă de seară',qty:1,price:329,size:'M',color:'Roșu'}]}];
+localStorage.setItem('cj_orders',JSON.stringify(orders))}
+</script>
 </body></html>
