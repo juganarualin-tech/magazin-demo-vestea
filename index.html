@@ -785,7 +785,7 @@ body[data-page="home"] #produse .catalog-layout,body:not([data-page]) #produse .
 <div class="month-grid" id="monthGrid"></div>
 </div></section>
 
-<section id="produse"><button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button><nav class="catalog-crumb" id="catalogCrumb" aria-label="Cale categorie"></nav><div class="eyebrow" id="catalogEyebrow">Catalog</div><h2 id="catalogTitle">Produse</h2><p class="muted" id="catalogSubtitle">Filtrează pe Damă / Bărbați / Copii, categorie, culoare și mărime — ca într-un magazin online modern.</p>
+<section id="produse"><button class="btn catalog-back" onclick="goHome()">← Înapoi la pagina principală</button><nav class="catalog-crumb" id="catalogCrumb" aria-label="Cale categorie"></nav><div class="eyebrow" id="catalogEyebrow">Catalog</div><h2 id="catalogTitle">Produse</h2><p class="muted" id="catalogSubtitle">Toate produsele magazinului, pentru Damă, Bărbați și Copii — apasă pe un produs ca să-l vezi în pagina lui.</p>
 <div class="catalog-layout">
 <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filtre produse">
 <div class="eyebrow">Filtre</div><h3>Alege ce ți se potrivește</h3><p class="muted">Gen, categorie, culoare, mărime și sortare, toate în stânga.</p>
@@ -1000,7 +1000,7 @@ function updateCatalogHead(){const t=$('catalogTitle'),e=$('catalogEyebrow'),sub
  const title=activeCat!=='Toate'?activeCat:(activeGen!=='Toate'?activeGen:'Produse');
  t.textContent=title;
  e.textContent=activeCat!=='Toate'?'Categorie'+(activeGen!=='Toate'?' • '+activeGen:''):(activeGen!=='Toate'?'Colecție':'Catalog');
- sub.textContent=activeCat!=='Toate'||activeGen!=='Toate'?'Produsele din '+(activeGen!=='Toate'?activeGen+' • ':'')+title+', cu filtre după culoare, mărime și preț. Apasă pe un produs ca să-l vezi în pagina lui.':'Filtrează pe Damă / Bărbați / Copii, categorie, culoare și mărime — ca într-un magazin online modern.';
+ sub.textContent=activeCat!=='Toate'||activeGen!=='Toate'?'Produsele din '+(activeGen!=='Toate'?activeGen+' • ':'')+title+', cu filtre după culoare, mărime și preț. Apasă pe un produs ca să-l vezi în pagina lui.':'Toate produsele magazinului, pentru Damă, Bărbați și Copii — apasă pe un produs ca să-l vezi în pagina lui.';
  if(cr)cr.innerHTML=`<button onclick="goHome()">Acasă</button><span>›</span>`+(activeGen!=='Toate'?`<button onclick="setGen('${esc(activeGen)}')">${esc(activeGen)}</button><span>›</span>`:'')+`<span>${esc(title)}</span>`;
  document.title=title+' | VESTEA — creat de Alin J'}
 function openCatalogPage(replace){setPage('categorie');updateCatalogHead();
