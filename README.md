@@ -131,3 +131,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Site-ul e puțin mai lat pe desktop (conținut ~1536px, până la liniile roșii ale lui Samson), header și footer aliniate.
 - Lățimea desktop ajustată la noile linii roșii (conținut vizibil ~1470px).
 - Banner Tricouri: om nou, tricoul alb se vede întreg. Banner Ținute: trening/set bej văzut întreg, din cap până în picioare. Săgeata carouselului e centrată în buton și puțin mai mare.
+- Pe homepage, după rândul de categorii, e secțiunea „Articole de stil” cu toate cele 6 articole de blog; fiecare deschide pagina separată Blog.
