@@ -153,3 +153,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Articolul blog despre rochia elegantă: poză nouă, altă femeie în rochie lungă șampanie-aurie.
 - Articolul Accesorii: geantă nouă crem cu accesorii aurii. Articolele blog clicabile pe poză și titlu, deschid articolul complet.
 - Banner Ținute: cele 3 femei sunt diferite între ele (păr negru drept, blondă, roșcată cu pistrui).
+- Pictograma Retur refăcută: săgeată de returnare curată, lizibilă.
