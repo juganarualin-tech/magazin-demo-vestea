@@ -1952,12 +1952,12 @@ function renderCustomersAdmin(){const wrap=$('adminCustomers');if(!wrap)return;
  wrap.innerHTML=list.length?`<div class="admin-table-wrap"><table><tr><th>Client</th><th>Contact</th><th>Adresă</th><th>Înregistrat</th><th>Comenzi</th><th>Total cumpărături</th><th>Favorite</th><th>Acțiuni</th></tr>
  ${list.map(c=>{const os=customerOrders(c.email);const tot=os.filter(o=>o.status!=='Anulată').reduce((a,o)=>a+(o.total||0),0);
    let fav=0;try{fav=JSON.parse(localStorage.getItem('cj_favorites_'+c.email)||'[]').length}catch(e){}
-   return `<tr><td><b>${esc(c.name)}</b>${c.email==='client@demo.ro'?'<br><span class="cat">cont demo</span>':''}</td>
+   return `<tr><td><b>${esc(c.name)}</b>${(c.email==='client@demo.ro'||c.email==='alin_samson@yahoo.com'||c.email==='juganaru.alin@gmail.com')?'<br><span class="cat">cont demo</span>':''}</td>
    <td>${esc(c.email)}<br><span class="muted">${esc(c.phone||'—')}</span></td><td>${esc(c.address||'—')}</td>
    <td>${esc(c.created||'—')}</td><td>${os.length}</td><td>${money(tot)}</td><td>${fav}</td>
    <td>${c.email==='client@demo.ro'?'<span class="muted">—</span>':`<button class="btn" onclick="deleteCustomer('${esc(c.email)}')">Șterge</button>`}</td></tr>`}).join('')}</table></div>`
  :'<p class="muted">Niciun client înregistrat pentru căutarea aleasă. Clienții apar aici după ce își creează cont în magazin.</p>'}
-function deleteCustomer(email){if(!confirm('Ștergi clientul '+email+'?'))return;
+function deleteCustomer(email){if(email==='alin_samson@yahoo.com'||email==='juganaru.alin@gmail.com'){toast('Contul proprietarului nu poate fi șters');return}if(!confirm('Ștergi clientul '+email+'?'))return;
  customers=customers.filter(c=>c.email!==email);saveCustomers();renderCustomersAdmin();renderAdminStats();toast('Client șters')}
 function csvQ(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
 function exportCustomersCSV(){download('clienti-magazin.csv','nume,email,telefon,adresa,inregistrat,comenzi,total_cumparaturi\n'+customers.map(c=>{const os=customerOrders(c.email);return[c.name,c.email,c.phone||'',c.address||'',c.created||'',os.length,os.filter(o=>o.status!=='Anulată').reduce((a,o)=>a+(o.total||0),0)].map(csvQ).join(',')}).join('\n'));toast('Clienți exportați CSV')}
