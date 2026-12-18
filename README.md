@@ -170,3 +170,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Pe homepage, secțiunea Articole de stil arată doar 3 articole (toate 6 rămân pe pagina Blog).
 - „Sub 200 lei”: produse rearanjate amestecat pe categorii, nu după preț crescător.
 - Poze înlocuite/verificate: geacă roz fetițe (doar ea), tricou alb bărbați, rochie crem croșetată, tricou verde damă, palton camel bărbați, geantă neagră — titluri aliniate cu pozele.
+- Paginile se deschid cu tranziție fină (fade + urcare ușoară), fără derulare bruscă de jos în sus.

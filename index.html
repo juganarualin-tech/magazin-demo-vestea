@@ -926,6 +926,7 @@ html{scroll-behavior:auto!important}
 .filters-sidebar{position:static!important}
 .logo-header,.logo-header *{cursor:pointer!important}
 .home-blog-grid>*:nth-child(n+4){display:none!important}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}body.page-in main{animation:pageIn .45s ease both}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
@@ -1216,7 +1217,7 @@ function showHomePage(){const h=$('homePage'),pp=$('productPage'),ap=$('articleP
 const CAT_SLUGS={'Rochii':'rochii','Bluze & Cămăși':'bluze-camasi','Tricouri':'tricouri','Pantaloni & Jeans':'pantaloni-jeans','Geci & Paltoane':'geci-paltoane','Ținute & Seturi':'tinute-seturi','Sacouri & Blazere':'sacouri-blazere','Accesorii elegante':'accesorii-elegante','Produsele lunii':'produsele-lunii'};
 const GEN_SLUGS={'Damă':'dama','Bărbați':'barbati','Copii':'copii'};
 function catRoute(){const c=activeCat==='Toate'?'toate':(CAT_SLUGS[activeCat]||'toate');return '#categorie/'+c+(activeGen!=='Toate'?'?gen='+GEN_SLUGS[activeGen]:'')}
-function setPage(page){const h=$('homePage'),pp=$('productPage'),ap=$('articlePage');if(h)h.hidden=false;if(pp)pp.hidden=true;if(ap)ap.hidden=true;document.body.dataset.page=page}
+function setPage(page){const h=$('homePage'),pp=$('productPage'),ap=$('articlePage');if(h)h.hidden=false;if(pp)pp.hidden=true;if(ap)ap.hidden=true;document.body.dataset.page=page;document.body.classList.remove('page-in');void document.body.offsetWidth;document.body.classList.add('page-in')}
 function updateCatalogHead(){const t=$('catalogTitle'),e=$('catalogEyebrow'),sub=$('catalogSubtitle'),cr=$('catalogCrumb');if(!t)return;
  const title=activeCat!=='Toate'?activeCat:(activeGen!=='Toate'?activeGen:'Produse');
  t.textContent=title;
