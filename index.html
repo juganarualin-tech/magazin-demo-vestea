@@ -2159,7 +2159,7 @@ const _enhanceBlog=setInterval(()=>{const nav=document.querySelector('.admin-nav
  if(nav&&box&&!document.getElementById('admin-blog')){
   const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='Blog';b.onclick=()=>adminGo('admin-blog');nav.appendChild(b);
   const sec=document.createElement('div');sec.id='admin-blog';sec.innerHTML=`<h3>Blog — articole</h3><form onsubmit="saveBlogArticle(event)"><input type="hidden" id="baIdx"><label>Titlu articol<input id="baTitle" required></label><label>Categorie<input id="baCat" placeholder="Ex: Rochii elegante"></label><label>Descriere<textarea id="baDesc" required></textarea></label><label>Poză (link)<input id="baImg" placeholder="https://..."></label><label>Sau încarcă poză<input type="file" accept="image/*" onchange="blogPhotoUpload(event)"></label><button class="btn primary">Salvează articolul</button></form><div id="blogAdminList"></div>`;
-  box.appendChild(sec);renderBlogAdminList();adminGo('adminDashboard')}},800);
+  box.appendChild(sec);sec.style.display='none';renderBlogAdminList()}},800);
 document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('cj_blog_articles'))renderBlogCards()});
 </script>
 <script>
@@ -2179,7 +2179,7 @@ const _enhInt=setInterval(()=>{const nav=document.querySelector('.admin-nav');co
   <label>Plată cu cardul<select id="intPayment"><option value="">Alege procesatorul</option>${['Stripe','Netopia','EuPlătesc','PayU'].map(x=>`<option ${d.intPayment===x?'selected':''}>${x}</option>`).join('')}</select></label>
   <label>Cheie API plată<input id="intPaymentKey" value="${esc(d.intPaymentKey||'')}" placeholder="Cheia primită de la procesator"></label>
   <button class="btn primary">Salvează integrările</button></form>`;
-  box.appendChild(sec)}},900);
+  box.appendChild(sec);sec.style.display='none'}},900);
 </script>
 <script>
 const _chipInt=setInterval(()=>{const pc=document.getElementById('pColor');if(!pc||document.getElementById('colorChips'))return;
