@@ -1028,6 +1028,14 @@ input:focus,select:focus,textarea:focus{outline:none!important;box-shadow:none!i
 .left-menu button span:first-child{flex:1;text-align:left}
 .left-menu button .cat-count,.left-menu button b:last-child,.left-menu button span:last-child{margin-left:auto;text-align:right;min-width:34px}
 .mobile-menu button,.drawer button{text-align:left!important}}
+@media(max-width:700px){
+.account-wrap{display:flex!important;flex-direction:column!important}
+.account-card{order:-1!important}
+.account-benefits{order:1!important}
+header nav{flex-wrap:wrap!important;overflow:visible!important}
+#adminOnlyBtn{display:inline-flex!important}
+footer,footer *{text-align:center!important;justify-content:center!important;align-items:center!important}
+.footer-grid{justify-items:center!important}}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2b2118"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="VESTEA"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head><body>
 <div class="top">Livrare gratuită peste 200 lei &nbsp;•&nbsp; Retur gratuit 30 de zile &nbsp;•&nbsp; Plată sigură</div>
 <header><button class="menu-burger" id="menuBurger" type="button" aria-label="Deschide meniul cu categorii" aria-haspopup="true" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button><div class="logo logo-header" role="button" tabindex="0" title="Înapoi la pagina principală" onclick="goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goHome()}" aria-label="VESTEA, creat de Alin J — pagina principală"><span class="logo-name">VESTEA</span><span class="logo-by">- creat de Alin J</span></div>
