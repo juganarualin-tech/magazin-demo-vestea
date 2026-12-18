@@ -1786,7 +1786,7 @@ function removeCoupon(){appliedCoupon='';localStorage.removeItem('cj_applied_cou
 function decrementStockForCart(){cart.forEach(i=>{const p=products.find(x=>x.id===i.id);if(!p)return;
  const vs=productVariants(p);const v=vs.find(x=>x.color===(i.color||p.color))||vs[0];
  if(v)v.stock=Math.max(0,(v.stock||0)-i.qty);
- p.stock=vs.reduce((a,x)=>a+(x.stock||0),0)})}
+ p.stock=Math.max(0,(p.stock||0)-i.qty)})}
 function adminGo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function variantStockTotal(p){return productVariants(p).reduce((a,v)=>a+(v.stock||0),0)}
 function stockBadge(n){return n<=0?'<span class="badge-out">Epuizat</span>':n<=shopCfg.lowStock?'<span class="badge-low">Stoc scăzut</span>':'<span class="badge-ok">În stoc</span>'}
