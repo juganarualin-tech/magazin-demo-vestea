@@ -173,3 +173,4 @@ Pe telefon meniul cu 3 linii se deschide din stânga, simplu și compact: Produs
 - Paginile se deschid cu tranziție fină (fade + urcare ușoară), fără derulare bruscă de jos în sus.
 - Filtrele de culoare arată doar culorile existente în categoria/genul curent; filtre testate (culoare, mărime).
 - Adăugate: Văzute recent, badge Stoc limitat, livrare estimată pe produs, căutare cu voce, popup -10% la ieșire, mod întunecat.
+- Buton coș cu pictogramă coș de cumpărături (SVG), mai mare pe mobil.
