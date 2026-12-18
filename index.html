@@ -1196,7 +1196,7 @@ function selectCardColor(id,idx){const p=products.find(x=>x.id===id);if(!p)retur
   const img=card.querySelector('[data-card-img]');if(img){img.style.opacity='0.35';img.src=variantImgs(v)[0];img.style.filter=variantFilter(v);img.alt=p.name+' — '+v.color;img.onload=()=>{img.style.opacity='1'};setTimeout(()=>{img.style.opacity='1'},350)}
   const lab=card.querySelector('[data-variant-label]');if(lab)lab.textContent=v.color+' • '+vs.length+' culori';
   const cl=card.querySelector('[data-card-color]');if(cl)cl.textContent=v.color;
-  const pc=card.querySelector('.photo-count');if(pc)pc.textContent='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>  '+variantImgs(v).length+' poze';
+  const pc=card.querySelector('.photo-count');if(pc)pc.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>  '+variantImgs(v).length+' poze';
   card.querySelectorAll('[data-variant-dot]').forEach((d,j)=>{d.classList.toggle('active',j===idx);d.setAttribute('aria-pressed',j===idx)})});
  toast(p.name+' — culoarea '+v.color)}
 if(localStorage.getItem('cj_version')!=='culori-reale-12'){try{localStorage.setItem('cj_version','culori-reale-12')}catch(e){} save()}
@@ -2005,12 +2005,12 @@ function renderRecent(){const home=document.getElementById('homePage');if(!home)
  sec.innerHTML='<div class="carousel-head"><div><div class="eyebrow">Continuă de unde ai rămas</div><h2>Văzute recent</h2></div></div><div class="product-track">'+list.map(carouselCard).join('')+'</div>';markLowStock()}
 /* Stoc limitat */
 function markLowStock(){document.querySelectorAll('[data-product-card]').forEach(card=>{const p=products.find(x=>x.id==card.dataset.productCard);if(!p)return;const wrap=card.querySelector('.imgwrap');if(!wrap||wrap.querySelector('.badge-lowstock'))return;
- const st=productVariants(p).reduce((a,v)=>a+(v.stock||0),0);if(st>0&&st<=8){const b=document.createElement('span');b.className='badge-lowstock';b.textContent='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-1.8-5-3.2-6.8C14.3 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.7-1.7-2-3-1.2 1.6-2 3.6-2 5.5C4 18.5 7.6 22 12 22z"/></svg>  Stoc limitat';wrap.appendChild(b)}})}
+ const st=productVariants(p).reduce((a,v)=>a+(v.stock||0),0);if(st>0&&st<=8){const b=document.createElement('span');b.className='badge-lowstock';b.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-1.8-5-3.2-6.8C14.3 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.7-1.7-2-3-1.2 1.6-2 3.6-2 5.5C4 18.5 7.6 22 12 22z"/></svg>  Stoc limitat';wrap.appendChild(b)}})}
 const _rpp=renderProductPage;renderProductPage=function(id,vi,st){_rpp(id,vi,st);
  try{let r=recentIds().filter(x=>x!==id);r.unshift(id);localStorage.setItem('cj_recent',JSON.stringify(r.slice(0,12)))}catch(e){}
  const c=document.getElementById('productPageContent');
  if(c&&!c.querySelector('.delivery-est')){const d=new Date(Date.now()+864e5),d2=new Date(Date.now()+2*864e5);const f=x=>x.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
-  const el=document.createElement('div');el.className='delivery-est';el.textContent='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v12H1zM14 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg>  Comandă azi și primești coletul între '+f(d)+' și '+f(d2)+'.';
+  const el=document.createElement('div');el.className='delivery-est';el.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v12H1zM14 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg>  Comandă azi și primești coletul între '+f(d)+' și '+f(d2)+'.';
   const perk=c.querySelector('.product-perks')||c.querySelector('.product-actions');if(perk)perk.before(el);else c.appendChild(el)}
  renderRecent();markLowStock()};
 /* Căutare cu voce */
