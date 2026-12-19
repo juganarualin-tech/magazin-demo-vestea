@@ -5,6 +5,12 @@ services:
     buildCommand: ""
     staticPublishPath: .
     headers:
+      - path: /photos-v1.js
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /og.jpg
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
       - path: /*
         name: Cache-Control
         value: public, max-age=86400, stale-while-revalidate=604800
