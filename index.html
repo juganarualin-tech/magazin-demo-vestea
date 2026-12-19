@@ -994,8 +994,9 @@ body.admin-page #adminBox:has(.admin-login){padding-left:24px!important;max-widt
 .chart-track.gold i{background:linear-gradient(90deg,#2b2118,#6b4e2e)}
 @media(max-width:800px){.admin-charts{grid-template-columns:1fr}}
 body.admin-page .admin-nav button{text-align:center!important;justify-content:center!important}
-.chart-cols{display:flex;gap:14px;align-items:flex-end;height:190px;padding-top:8px}
-.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12.5px}
+.admin-charts>*{min-width:0}.chart-card{min-width:0;box-sizing:border-box;overflow:hidden}
+.chart-cols{display:flex;gap:14px;align-items:flex-end;height:190px;padding-top:8px;width:100%;box-sizing:border-box}
+.chart-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12.5px}.chart-col b,.chart-col span{white-space:nowrap}
 .chart-vtrack{width:100%;max-width:44px;height:130px;background:#efe0c2;border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
 .chart-vtrack i{display:block;width:100%;background:linear-gradient(180deg,#c2a15c,#8a6a2f);border-radius:10px 10px 0 0}
 .chart-card{background:#fff!important;border:1px solid #d9dee6!important;border-radius:10px!important;box-shadow:0 1px 3px rgba(16,24,40,.06)}
@@ -1043,6 +1044,7 @@ body.admin-page .admin-nav{position:static!important;width:100%!important;displa
 .admin-stats{grid-template-columns:1fr 1fr!important}
 .admin-charts{grid-template-columns:1fr!important}
 .chart-row{grid-template-columns:96px 1fr 34px!important;font-size:12px!important}
+.chart-cols{gap:6px!important}.chart-col{font-size:11px!important}.chart-card{padding:14px!important}
 .admin-table-wrap{overflow-x:auto!important}
 body.admin-page table{min-width:640px}
 body.admin-page input,body.admin-page select,body.admin-page textarea{max-width:100%!important;box-sizing:border-box!important}}
