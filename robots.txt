@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://magazin-demo-alin.onrender.com/sitemap.xml
+Sitemap: https://juganarualin-tech.github.io/magazin-demo-vestea/sitemap.xml
